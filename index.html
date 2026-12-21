@@ -44,6 +44,7 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em}
 .empty{color:var(--muted);text-align:center;padding:20px}
 
 /* ---------- buttons ---------- */
+[hidden]{display:none!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:800;font-size:17px;transition:transform .18s var(--ease),filter .18s,background .18s}
 .btn:active{transform:scale(.96)}
 .btn.primary{background:var(--grad);box-shadow:0 8px 22px rgba(163,92,255,.45),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -230,8 +231,28 @@ mark{background:none;color:var(--gold);font-weight:800}
 .gapword span{min-width:34px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:30px;font-weight:800;background:rgba(255,255,255,.1);padding:0 4px}
 .gapword span.gap{background:rgba(255,207,63,.14);border:2px dashed var(--gold);color:var(--gold);min-width:44px}
 .subhe{color:var(--muted);font-size:15px}
+.hebsent{font-size:21px;line-height:1.5;font-weight:700;padding:4px 6px;text-align:center}
+.qcard.cloze{min-height:0;padding:12px 12px 14px}
+.qcard.cloze .qtag{position:static;transform:none;margin-bottom:2px}
+.qcard.cloze .instr{margin:0 0 6px}
+.passage{direction:ltr;text-align:left;width:100%}
+.passage h4{text-align:center;font-size:17px;margin:0 0 6px;color:var(--lav)}
+.passage p{font-size:17px;line-height:2.05;margin:0;font-weight:600}
+.cz{display:inline-flex;align-items:baseline;gap:3px;min-width:66px;padding:0 6px;margin:0 2px;border:0;border-bottom:3px solid rgba(255,255,255,.45);background:rgba(255,255,255,.07);border-radius:8px 8px 2px 2px;color:inherit;font:inherit;font-weight:800;line-height:1.35;vertical-align:baseline}
+.cz i{font-style:normal;font-size:11px;color:var(--muted);font-weight:800}
+.cz.act{border-color:var(--gold);background:rgba(255,207,63,.16);box-shadow:0 0 0 2px rgba(255,207,63,.35)}
+.cz.f{min-width:0}
+.cz.f i{display:none}
+.cz.ok{color:var(--mint);border-color:var(--mint)}
+.cz.mid{color:var(--gold);border-color:var(--gold)}
+.cz.shown{color:var(--coral);border-color:var(--coral)}
+.tiles.bank{margin-top:8px;gap:6px}
+.tiles.bank .tile.word{font-size:16px;height:40px;padding:0 11px;border-radius:13px;box-shadow:0 4px 0 #a993e8,0 8px 14px rgba(0,0,0,.22)}
+.fb-he{font-size:15px;line-height:1.5;color:var(--muted);margin:6px 0 2px;text-align:right}
+
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opts.wide{grid-template-columns:1fr}
+.opts.wide{grid-template-columns:minmax(0,1fr)}
+.opts.wide .opt .en{white-space:normal;font-size:18px;line-height:1.3}
 .opt{position:relative;min-height:68px;border-radius:20px;padding:10px 12px;background:var(--glass);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:19px;text-align:center;line-height:1.25;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .16s var(--ease),background .2s,border-color .2s,opacity .25s;box-shadow:0 6px 16px rgba(5,2,20,.25)}
 .opt:active{transform:scale(.96)}
@@ -604,6 +625,87 @@ const WORDS_BUILTIN=[
        ['We have too much homework today.','יש לנו יותר מדי שיעורי בית היום.']]},
 ];
 
+// Hard wrong answers for "what does the sentence say?" (D2): near-misses of the right translation (a similar word, another
+// tense, person or number, a negation), so the sentence has to be read word by word. Key = the English example exactly.
+const NEAR_HE={
+  'Please give in your homework on Sunday.':['בבקשה תחלקו את שיעורי הבית ביום ראשון.','בבקשה תכתבו את שיעורי הבית ביום ראשון.'],
+  'We give in our tests at the end of the lesson.':['אנחנו מקבלים את המבחנים בסוף השיעור.','אנחנו הגשנו את המבחנים בתחילת השיעור.'],
+  "There's money on the floor. Let's give it in to the teacher.":['יש כסף על הרצפה. בואו נחלק אותו לילדים.','יש כסף על השולחן. בואו נשאיר אותו למורה.'],
+  'The teacher will give out the new books.':['המורה תאסוף את הספרים החדשים.','המורה חילקה את הספרים הישנים.'],
+  'Can you help me give out the cookies?':['את יכולה לעזור לי לאפות את העוגיות?','אני יכולה לעזור לך לחלק את העוגיות?'],
+  'Omer is giving popcorn out to the class.':['עומר מגיש פופקורן למורה.','עומר אוכל פופקורן בכיתה.'],
+  "Get down! It isn't safe up there.":['עלי! זה בטוח שם למעלה.','רדי! זה לא בטוח שם למטה.'],
+  "The cat can't get down from the tree.":['החתול לא מצליח לטפס על העץ.','החתול יכול לרדת מהעץ.'],
+  'Please get down from the table.':['בבקשה שבי ליד השולחן.','בבקשה הניחי את זה על השולחן.'],
+  'Please put down your pencils.':['בבקשה הרימו את העפרונות.','בבקשה רשמו בעפרונות.'],
+  'I put down my bag and sat on the chair.':['הרמתי את התיק שלי וקמתי מהכיסא.','הנחתי את התיק שלי על הכיסא ונשארתי לעמוד.'],
+  'Please put the dog down.':['בבקשה הרימי את הכלב.','בבקשה האכילי את הכלב.'],
+  'Write down the new words in your notebook.':['קראי את המילים החדשות במחברת.','רשמי את המילים הישנות בספר.'],
+  'Can you write down your phone number?':['את יכולה להגיד לי את מספר הטלפון שלך?','אני יכולה לרשום את מספר הטלפון שלי?'],
+  'Please write your homework down in your notebooks.':['בבקשה הגישו את שיעורי הבית במחברות.','בבקשה רשמו את שיעורי הבית בספרים.'],
+  'Add a bit of salt to the soup.':['הוסיפי הרבה מלח למרק.','אל תוסיפי מלח למרק.'],
+  "I'm a bit tired after dance class.":['אני מאוד עייפה אחרי שיעור ריקוד.','אני קצת רעבה אחרי שיעור ריקוד.'],
+  'Can I have a bit of chocolate?':['אפשר לקבל הרבה שוקולד?','אפשר לקבל קצת עוגה?'],
+  'Break two eggs into the bowl.':['שימי שתי ביצים ליד הקערה.','שברי שלוש ביצים לתוך הקערה.'],
+  "Be careful! Don't break the glass.":['זהירות! אל תמזגי לכוס.','זהירות! שברת את הכוס.'],
+  'Did you break your phone?':['איבדת את הטלפון שלך?','שברתי את הטלפון שלך?'],
+  'A paper clip weighs about one gram.':['מהדק נייר שוקל בערך קילו אחד.','עיפרון שוקל בערך גרם אחד.'],
+  'We need 200 grams of flour for the cake.':['אנחנו צריכים 200 גרם סוכר לעוגה.','אנחנו צריכים 20 גרם קמח לעוגה.'],
+  'How many grams of sugar are in this snack?':['כמה גרם מלח יש בחטיף הזה?','כמה חטיפים יש בשקית הזאת?'],
+  'I wanted cookies, but there were none left.':['רציתי עוגיות, ונשארו הרבה.','רציתי עוגיות, אבל נשארה רק אחת.'],
+  'None of my friends like fish.':['כל החברים שלי אוהבים דגים.','חלק מהחברים שלי לא אוהבים דגים.'],
+  'How much milk is there? None.':['כמה חלב יש? קצת.','כמה מים יש? אין בכלל.'],
+  'Pour the milk into the bowl.':['שתי את החלב מהקערה.','מזגי את המים לתוך הכוס.'],
+  'Can you pour me some water, please?':['את יכולה להביא לי קצת מים, בבקשה?','אני יכולה למזוג לך קצת מים, בבקשה?'],
+  "Don't pour the juice on the floor!":['אל תשתי את המיץ על הרצפה!','אל תשפכי את החלב על השולחן!'],
+  "Come and smell the cake. It's ready!":['בואי לטעום את העוגה. היא מוכנה!','בואי להריח את העוגה. היא עוד לא מוכנה!'],
+  'I love to smell flowers.':['אני אוהבת לקטוף פרחים.','אני לא אוהבת להריח פרחים.'],
+  'Dogs can smell food from far away.':['כלבים יכולים לראות אוכל ממרחק.','חתולים יכולים להריח אוכל מקרוב.'],
+  'I eat a snack after school.':['אני אוכלת ארוחת צהריים בבית הספר.','אני אוכלת חטיף לפני בית הספר.'],
+  'An apple is a healthy snack.':['תפוח הוא ממתק מתוק.','בננה היא חטיף בריא.'],
+  'Did you bring a snack for the trip?':['קנית חטיף לטיול?','הבאת מים לטיול?'],
+  "Don't eat a sweet before dinner.":['אל תאכלי ממתק אחרי ארוחת הערב.','תאכלי ממתק לפני ארוחת הערב.'],
+  'The teacher gave every child a sweet.':['המורה לקחה מכל ילד ממתק.','המורה נתנה לכל ילד חטיף.'],
+  'My favourite sweet is chocolate.':['החטיף האהוב עליי הוא תפוח.','אני לא אוהבת שוקולד.'],
+  'Can I taste your soup?':['אפשר להריח את המרק שלך?','אתה רוצה לטעום מהמרק שלי?'],
+  'Taste the cake. Is it sweet?':['הריחי את העוגה. היא מתוקה?','טעמי את העוגה. היא מלוחה?'],
+  'I want to taste all the cookies!':['אני רוצה לאפות את כל העוגיות!','אני רוצה לטעום רק עוגייה אחת!'],
+  "Don't eat too much chocolate.":['אל תאכלי קצת שוקולד.','תאכלי הרבה שוקולד.'],
+  'There is too much salt in this soup.':['יש מעט מדי מלח במרק הזה.','אין מלח במרק הזה.'],
+  'We have too much homework today.':['אין לנו שיעורי בית היום.','יש לנו קצת שיעורי בית היום.'],
+};
+
+/* ================= UNSEEN PASSAGES (game D7) =================
+   Short reading passages with blanks, like an unseen at school. A blank is {word_id|form}: word_id is the word's id
+   (its English in lower case, spaces as _), form is exactly what fits there (gave out, smells, grams...).
+   The word bank mixes the right forms with other forms of the same words and with similar words, so every blank
+   needs the grammar of its sentence (tense, he/she -s, -ing after is, plural after a number) and its meaning.
+   avoid: forms never to offer as a wrong tile because they could also fit somewhere.
+   Lists without a passage here get passages built from their example sentences (see unseenAuto in engine.js). */
+const UNSEEN_BUILTIN=[
+  {id:'wp1_test',lists:['wp1'],title:'Test Day',avoid:['give in'],
+   text:"Yesterday was test day in our class. First, the teacher {give_out|gave out} the papers. \"Please {write_down|write down} your name at the top,\" she said. Omer was sitting on the table, so she said, \"Omer, {get_down|get down} from there!\" After an hour, we all {give_in|gave in} our tests. Then I {put_down|put down} my pencil and smiled.",
+   he:'אתמול היה יום מבחן בכיתה שלנו. קודם המורה חילקה את הדפים. "בבקשה רשמו את השם שלכם למעלה," היא אמרה. עומר ישב על השולחן, אז היא אמרה: "עומר, רד משם!" אחרי שעה כולנו הגשנו את המבחנים. אחר כך הנחתי את העיפרון וחייכתי.'},
+  {id:'wp1_wallet',lists:['wp1'],title:'The Lost Wallet',avoid:['put down','gave out'],
+   text:"Every morning, Noa {give_out|gives out} the class newspaper. Today, she is {write_down|writing down} the news on the board when she sees a wallet on the floor. She quickly {put_down|puts down} her marker and picks it up. Her friend Tal is standing on a chair. \"Tal, {get_down|get down}! We need to {give_in|give in} this wallet to the teacher,\" says Noa. The teacher is very happy. \"Thank you for {give_in|giving in} the wallet,\" she says.",
+   he:'כל בוקר נועה מחלקת את עיתון הכיתה. היום היא רושמת את החדשות על הלוח, כשהיא רואה ארנק על הרצפה. היא מניחה מהר את הטוש ומרימה אותו. החברה שלה, טל, עומדת על כיסא. "טל, תרדי! אנחנו צריכות למסור את הארנק הזה למורה," אומרת נועה. המורה מאוד שמחה. "תודה שמסרת את הארנק," היא אומרת.'},
+  {id:'wp1_cat',lists:['wp1'],title:'The Cat in the Classroom',avoid:[],
+   text:"This morning, a cat came into our classroom and jumped onto the top shelf. It couldn't {get_down|get down}, so it cried. Our teacher {put_down|put down} her books and helped it. Then she {give_out|gave out} paper to everyone. \"Draw the cat and {write_down|write down} three words about it,\" she said. Now Dan is {give_out|giving out} the crayons, and Lia has already {write_down|written down} her words.",
+   he:'הבוקר נכנס חתול לכיתה שלנו וקפץ על המדף העליון. הוא לא הצליח לרדת, אז הוא בכה. המורה שלנו הניחה את הספרים שלה ועזרה לו. אחר כך היא חילקה דפים לכולם. "ציירו את החתול ורשמו שלוש מילים עליו," היא אמרה. עכשיו דן מחלק את הצבעים, וליה כבר רשמה את המילים שלה.'},
+  {id:'wp2_cake',lists:['wp2'],title:"Grandma's Cake",avoid:['too much'],
+   text:"On Friday, I baked a cake with Grandma. First, I {break|broke} three eggs into a big bowl. Then Grandma {pour|poured} in the milk. We needed 250 {gram|grams} of flour and {a_bit|a bit} of salt. \"Don't put in too much sugar,\" Grandma said. Soon the whole kitchen {smell|smelled} wonderful. When the cake was ready, we each {taste|tasted} a big piece. It was perfect!",
+   he:'ביום שישי אפיתי עוגה עם סבתא. קודם שברתי שלוש ביצים לתוך קערה גדולה. אחר כך סבתא מזגה פנימה את החלב. היינו צריכות 250 גרם קמח וקצת מלח. "אל תשימי יותר מדי סוכר," אמרה סבתא. מהר מאוד כל המטבח הריח נפלא. כשהעוגה הייתה מוכנה, כל אחת מאיתנו טעמה חתיכה גדולה. היא הייתה מושלמת!'},
+  {id:'wp2_trip',lists:['wp2'],title:'The School Trip',avoid:['a bit','snack'],
+   text:"Tomorrow our class is going on a trip. Right now, Mom is {pour|pouring} water into my bottle. \"Take two {snack|snacks}: an apple and some crackers,\" she says. \"And only one {sweet|sweet}, not more!\" I want to take chocolate, but there is {none|none} left. My little brother ate all of it! He always eats {too_much|too much} chocolate. Mom laughs. \"Your bag already {smell|smells} like apples!\"",
+   he:'מחר הכיתה שלנו יוצאת לטיול. עכשיו אמא מוזגת מים לבקבוק שלי. "קחי שני חטיפים: תפוח וקצת קרקרים," היא אומרת. "ורק ממתק אחד, לא יותר!" אני רוצה לקחת שוקולד, אבל לא נשאר בכלל. אחי הקטן אכל את כולו! הוא תמיד אוכל יותר מדי שוקולד. אמא צוחקת. "התיק שלך כבר מריח כמו תפוחים!"'},
+  {id:'wp2_dinner',lists:['wp2'],title:'Dinner Disaster',avoid:['smelled','sweets'],
+   text:"Every Friday, my dad cooks dinner. Last week, he was {pour|pouring} oil into the pan when he dropped a plate. It {break|broke} into small pieces! Then he put {too_much|too much} salt in the soup. When I {taste|tasted} it, I made a funny face. \"Is it really that bad?\" he asked. \"It's just {a_bit|a bit} salty,\" I said. In the end, we ate {snack|snacks} for dinner, and there were {none|none} left for my sister!",
+   he:'כל יום שישי אבא שלי מבשל ארוחת ערב. בשבוע שעבר הוא מזג שמן למחבת כשצלחת נפלה לו. היא נשברה לחתיכות קטנות! אחר כך הוא שם יותר מדי מלח במרק. כשטעמתי אותו, עשיתי פרצוף מצחיק. "זה באמת כל כך גרוע?" הוא שאל. "זה רק קצת מלוח," אמרתי. בסוף אכלנו חטיפים לארוחת ערב, ולא נשאר בכלל לאחותי!'},
+  {id:'mix_cooking',lists:['wp1','wp2'],title:'Cooking Class',avoid:['put down','tastes'],
+   text:"Today we have a cooking class at school. The teacher is {give_out|giving out} aprons. \"Please {write_down|write down} the recipe,\" she says. We need 300 {gram|grams} of flour. Omer is standing on a chair to reach the sugar. \"{get_down|Get down}, Omer!\" the teacher says. Then I {pour|pour} the milk into the bowl very slowly. The dough {smell|smells} sweet. \"Add only {a_bit|a bit} of salt,\" says the teacher.",
+   he:'היום יש לנו שיעור בישול בבית הספר. המורה מחלקת סינרים. "בבקשה רשמו את המתכון," היא אומרת. אנחנו צריכים 300 גרם קמח. עומר עומד על כיסא כדי להגיע לסוכר. "עומר, רד!" אומרת המורה. אחר כך אני מוזגת את החלב לקערה לאט־לאט. הבצק מריח מתוק. "הוסיפו רק קצת מלח," אומרת המורה.'},
+];
+
 /* ================= STORAGE ================= */
 // One JSON object in localStorage. Schema-versioned; migrate() fills any missing field from defaults(),
 // so an update never loses progress. Older Noamiko-style saves are not read (different key).
@@ -619,7 +721,7 @@ const S={
     removed:{lists:{}},                           // built-in lists the parent deleted (e.g. the demo list)
     look:{outfit:'auto',color:'orig',acc:'',accColor:'auto',fx:'',bg:'auto'}, // one look everywhere; outfit 'auto' = the studio's outfit
     skills:{}, history:[], sessions:[], shows:{},
-    counters:{daily:0,studio:{},games:{},bestCombo:0},
+    counters:{daily:0,studio:{},games:{},bestCombo:0,unseen:{}},
     lastStudio:'ballet', seenUnlocks:null, qCount:0
   };},
   load(){
@@ -706,6 +808,51 @@ const C={
   spellable(w){ return /^[a-z]{3,10}$/i.test(w.en); },
 };
 
+/* ---------- word forms (inflections): the harder sentence games and the unseen use them ---------- */
+const IRREG={be:['is','was','being','been'],have:['has','had','having','had'],do:['does','did','doing','done'],go:['goes','went','going','gone'],
+  give:['gives','gave','giving','given'],get:['gets','got','getting','got'],put:['puts','put','putting','put'],write:['writes','wrote','writing','written'],
+  break:['breaks','broke','breaking','broken'],eat:['eats','ate','eating','eaten'],take:['takes','took','taking','taken'],make:['makes','made','making','made'],
+  come:['comes','came','coming','come'],run:['runs','ran','running','run'],sit:['sits','sat','sitting','sat'],buy:['buys','bought','buying','bought'],
+  bring:['brings','brought','bringing','brought'],see:['sees','saw','seeing','seen'],drink:['drinks','drank','drinking','drunk'],cut:['cuts','cut','cutting','cut'],
+  let:['lets','let','letting','let'],say:['says','said','saying','said'],tell:['tells','told','telling','told'],think:['thinks','thought','thinking','thought'],
+  find:['finds','found','finding','found'],know:['knows','knew','knowing','known'],fall:['falls','fell','falling','fallen'],feel:['feels','felt','feeling','felt'],
+  keep:['keeps','kept','keeping','kept'],leave:['leaves','left','leaving','left'],sing:['sings','sang','singing','sung'],swim:['swims','swam','swimming','swum'],
+  begin:['begins','began','beginning','begun'],throw:['throws','threw','throwing','thrown'],wear:['wears','wore','wearing','worn'],win:['wins','won','winning','won'],
+  hold:['holds','held','holding','held'],stand:['stands','stood','standing','stood'],fly:['flies','flew','flying','flown'],hide:['hides','hid','hiding','hidden'],
+  shake:['shakes','shook','shaking','shaken'],spend:['spends','spent','spending','spent'],send:['sends','sent','sending','sent'],sell:['sells','sold','selling','sold'],
+  pay:['pays','paid','paying','paid'],lose:['loses','lost','losing','lost'],meet:['meets','met','meeting','met'],read:['reads','read','reading','read'],
+  sleep:['sleeps','slept','sleeping','slept'],teach:['teaches','taught','teaching','taught'],catch:['catches','caught','catching','caught'],fight:['fights','fought','fighting','fought']};
+// [base, -s, past, -ing, past participle]
+function verbForms(v){ v=v.toLowerCase(); if(IRREG[v]) return [v,...IRREG[v]];
+  const cvc=/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(v);              // stop -> stopped, but pour -> poured
+  const s=/(s|sh|ch|x|z|o)$/.test(v)?v+'es':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+'s';
+  const ed=/e$/.test(v)?v+'d':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ied':cvc?v+v.slice(-1)+'ed':v+'ed';
+  const ing=/ie$/.test(v)?v.slice(0,-2)+'ying':/[^e]e$/.test(v)?v.slice(0,-1)+'ing':cvc?v+v.slice(-1)+'ing':v+'ing';
+  return [v,s,ed,ing,ed]; }
+const plural=n=>/(s|sh|ch|x|z)$/i.test(n)?n+'es':/[^aeiou]y$/i.test(n)?n.slice(0,-1)+'ies':n+'s';
+// every form of a word, base first, no repeats. Verbs (and phrasal verbs): 5 forms; nouns: singular + plural; else the word itself.
+C.forms=function(w){
+  if(w._forms) return w._forms;
+  const en=w.en.toLowerCase().trim(), parts=en.split(/\s+/); let out=[en];
+  if(w.pos==='phrasal'||(w.pos==='verb'&&parts.length>1)) out=verbForms(parts[0]).map(f=>[f].concat(parts.slice(1)).join(' '));
+  else if(w.pos==='verb') out=verbForms(en).concat(POS2_NOUN.has(w.id)?[plural(en)]:[]);
+  else if(w.pos==='noun'&&parts.length===1) out=[en,plural(en)];
+  return w._forms=[...new Set(out)]; };
+const POS2_NOUN=new Set(['smell','taste','break']);   // verbs that are also nouns: "the smell", "two breaks"
+// the word in a sentence in any of its forms, also split ("give it in"): token indices {i: first token, j: last token, form, split}
+function findForm(sentence,w){
+  const clean=sentence.split(/\s+/).map(t=>t.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g,''));
+  const fs=C.forms(w).map(f=>f.split(' '));
+  for(let i=0;i<clean.length;i++) for(const f of fs){
+    if(clean[i]!==f[0]) continue;
+    if(f.slice(1).every((p,k)=>clean[i+1+k]===p)) return {i,j:i+f.length-1,form:f.join(' '),split:false};
+    if(f.length===2) for(let k=i+2;k<=i+4&&k<clean.length;k++) if(clean[k]===f[1]) return {i,j:k,form:f.join(' '),split:true};
+  }
+  return null; }
+// same letter case and punctuation as the token it replaces
+const likeTok=(tok,word)=>{ const m=tok.match(/^([^A-Za-z']*)([A-Za-z'][A-Za-z' ]*?)([^A-Za-z']*)$/); if(!m) return word;
+  const w=/^[A-Z]/.test(m[2])?word.charAt(0).toUpperCase()+word.slice(1):word; return m[1]+w+m[3]; };
+
 /* ---------- importer: "apple - תפוח" / "run | לרוץ | I run every morning. | אני רצה כל בוקר." ---------- */
 function guessPos(en,he){
   const e=en.toLowerCase().trim();
@@ -758,8 +905,8 @@ function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.fl
 const todayStr=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
 
 // mechanic families: A listen, B meaning, C spelling, D context. SENT = the sentence games (using a word in a sentence).
-const FAMILY={A1:'A',A2:'A',B1:'B',B2:'B',C1:'C',C2:'C',D1:'D',D2:'D',D3:'D',D4:'D',D5:'D'};
-const SENT=['D1','D2','D4','D5'];
+const FAMILY={A1:'A',A2:'A',B1:'B',B2:'B',C1:'C',C2:'C',D1:'D',D2:'D',D3:'D',D4:'D',D5:'D',D6:'D',D7:'D'};
+const SENT=['D1','D2','D4','D5','D6','D7'];
 const FAM_HE={A:'שמיעה',B:'משמעות',C:'איות',D:'משפטים והקשר'};
 const LEVEL_HE=['חדשה','ראיתי','לומדת','כמעט','יודעת','מומחית'];
 const E={
@@ -898,13 +1045,18 @@ const GEN={
       const ds=distract(w,3,{diffPos:true,filter:x=>![...posSet(x)].some(p=>posSet(w).has(p))});
       if(ds.length<2) return null;
       return {kind:'choice',instr:'איזו מילה מתאימה למשפט?',prompt:{t:'blank',b},opts:placeAnswer([w,...ds].map(x=>({id:x.id,t:'en',w:x})),w.id),answer:w.id,sentence:ex[0],sentenceHe:ex[1]}; }},
-  D2:{name:'קוראים ומבינים',desc:'קוראים משפט באנגלית ובוחרים מה הוא אומר',
+  D2:{name:'קוראים ומבינים',desc:'קוראים משפט באנגלית ובוחרים את התרגום המדויק. התשובות השגויות כמעט נכונות!',
     can:w=>w.ex.some(e=>e[1]),
-    make(w){ const ex=rnd(w.ex.filter(e=>e[1]));
-      const others=shuffle((POOL&&POOL.length>=8?POOL:C.words()).filter(x=>x.id!==w.id&&!clash(w,x)).flatMap(x=>x.ex.filter(e=>e[1]&&e[1]!==ex[1]&&!findWord(e[0],w.en)).map(e=>({x,e})))).slice(0,3);
-      if(others.length<2) return null;
-      const opts=placeAnswer([{id:'S_0',t:'heSent',text:ex[1]}].concat(others.map((o,i)=>({id:'S_'+(i+1),t:'heSent',text:o.e[1]}))),'S_0');
-      return {kind:'choice',instr:'מה המשפט אומר?',prompt:{t:'sent',text:ex[0],w},opts,answer:'S_0',sentence:ex[0],sentenceHe:ex[1]}; }},
+    make(w){ const exs=w.ex.filter(e=>e[1]), near=exs.filter(e=>(NEAR_HE[e[0]]||[]).length>=2), ex=rnd(near.length?near:exs);
+      // near-misses written for this sentence (another word, tense, person, a negation) first, then sentences of similar words
+      let wrong=(NEAR_HE[ex[0]]||[]).filter(h=>h!==ex[1]).slice(0,2);
+      if(wrong.length<3){ const pool=(POOL&&POOL.length>=8?POOL:C.words()).filter(x=>x.id!==w.id&&!clash(w,x));
+        const near1=pool.filter(x=>w.sim.includes(x.id)||x.lists.some(l=>w.lists.includes(l)));
+        const others=shuffle(near1).concat(shuffle(pool.filter(x=>!near1.includes(x)))).flatMap(x=>x.ex.filter(e=>e[1]&&e[1]!==ex[1]&&!findWord(e[0],w.en)).map(e=>e[1]));
+        for(const h of others){ if(wrong.length>=3) break; if(!wrong.includes(h)) wrong.push(h); } }
+      if(wrong.length<2) return null;
+      const opts=placeAnswer([{id:'S_0',t:'heSent',text:ex[1]}].concat(wrong.map((h,i)=>({id:'S_'+(i+1),t:'heSent',text:h}))),'S_0');
+      return {kind:'choice',instr:'מה בדיוק המשפט אומר?',prompt:{t:'sent',text:ex[0],w},opts,answer:'S_0',sentence:ex[0],sentenceHe:ex[1]}; }},
   D3:{name:'זוגות זיכרון',desc:'מוצאים זוגות: מילה באנגלית ופירושה',multi:true,
     can:w=>true,
     make(w){ const ds=distract(w,5,{diffPos:true}); if(ds.length<4) return null; const ws=[w,...ds];
@@ -920,22 +1072,129 @@ const GEN={
       if(wrong.length<2) return null;
       const opts=placeAnswer([{id:'S_0',t:'sent',text:ex[0],hl:w.en}].concat(wrong.map((z,i)=>({id:'S_'+(i+1),t:'sent',text:z.text,hl:w.en}))),'S_0');
       return {kind:'choice',instr:'באיזה משפט המילה משמשת נכון?',prompt:{t:'enhe',w},opts,answer:'S_0',sentence:ex[0],sentenceHe:ex[1],wide:true}; }},
-  D5:{name:'מסדרים משפט',desc:'מסדרים את המילים למשפט נכון',
-    can:w=>w.ex.some(e=>{ const n=e[0].replace(/[.!?]+$/,'').split(/\s+/).length; return n>=3&&n<=8; }),
-    make(w){ const ex=rnd(w.ex.filter(e=>{ const n=e[0].replace(/[.!?]+$/,'').split(/\s+/).length; return n>=3&&n<=8; }));
+  D5:{name:'מסדרים משפט',desc:'בונים את המשפט באנגלית לפי המשפט בעברית. יש מילים מיותרות!',
+    can:w=>w.ex.some(e=>e[1]&&d5len(e[0])),
+    make(w){ const ex=rnd(w.ex.filter(e=>e[1]&&d5len(e[0])));
       const end=(ex[0].match(/[.!?]+$/)||[''])[0]; let toks=ex[0].slice(0,ex[0].length-end.length).split(/\s+/);
       if(!/^(I|I'm|I'll|I've|Omer)$/.test(toks[0])) toks[0]=toks[0].charAt(0).toLowerCase()+toks[0].slice(1);
-      let tiles=shuffle(toks); let t=0; while(tiles.join(' ')===toks.join(' ')&&t++<6) tiles=shuffle(toks);
-      return {kind:'tiles',mode:'order',instr:'סדרי את המילים למשפט',prompt:{t:'he',w,sentHe:ex[1]},target:toks,tiles,end,sentence:ex[0],sentenceHe:ex[1]}; }},
+      const extra=d5extra(toks,w);
+      let tiles=shuffle(toks.concat(extra)); let t=0; while(tiles.join(' ').startsWith(toks.join(' '))&&t++<6) tiles=shuffle(toks.concat(extra));
+      return {kind:'tiles',mode:'order',instr:extra.length?'בני את המשפט באנגלית. זהירות: יש מילים מיותרות!':'בני את המשפט באנגלית',
+        prompt:{t:'heSent',text:ex[1]},target:toks,tiles,extra,end,sentence:ex[0],sentenceHe:ex[1]}; }},
+  D6:{name:'מתרגמים לאנגלית',desc:'משפט בעברית: בוחרים את התרגום הנכון מבין משפטים כמעט זהים',
+    can:w=>w.ex.some(e=>e[1]&&findForm(e[0],w)),
+    make(w){ const exs=shuffle(w.ex.filter(e=>e[1]&&findForm(e[0],w)));
+      for(const ex of exs){ const vs=nearEnglish(ex[0],w); if(vs.length<2) continue;
+        const opts=placeAnswer([{id:'S_0',t:'enSent',text:ex[0]}].concat(vs.slice(0,3).map((s,i)=>({id:'S_'+(i+1),t:'enSent',text:s}))),'S_0');
+        return {kind:'choice',instr:'איך אומרים את זה באנגלית? רק תשובה אחת נכונה לגמרי',prompt:{t:'heSent',text:ex[1]},opts,answer:'S_0',sentence:ex[0],sentenceHe:ex[1],wide:true}; }
+      return null; }},
+  D7:{name:'Unseen: השלמת מילים',desc:'קטע קריאה עם מילים חסרות. בבנק יש צורות שונות של אותן מילים, וצריך לבחור את המתאימה',multi:true,
+    can:w=>unseenFor(w).length>0,
+    make(w){ const ps=unseenFor(w); if(!ps.length) return null;
+      const seen=S.state.counters.unseen||{}; const p=ps.slice().sort((a,b)=>(seen[a.id]||0)-(seen[b.id]||0)||Math.random()-.5)[0];
+      const q=unseenQuestion(p); if(!q) return null; return q; }},
 };
 for(const g in GEN){ GEN[g].id=g; GEN[g].fam=FAMILY[g]; }
+
+/* ---------- helpers of the harder sentence games ---------- */
+const d5len=s=>{ const n=s.replace(/[.!?]+$/,'').split(/\s+/).length; return n>=4&&n<=12; };
+// grammar traps: a tile that looks right but breaks the sentence
+const GRAM_SWAP={"don't":"doesn't","doesn't":"don't",is:'are',are:'is',was:'were',were:'was',this:'these',these:'this',my:'me',your:'you',
+  her:'she',his:'he',there:'their',their:'there',to:'too',a:'an',an:'a',much:'many',many:'much',every:'all'};
+// extra (wrong) tiles for word order: another form of the word, a wrong particle, a grammar trap
+function d5extra(toks,w){
+  const low=toks.map(x=>x.toLowerCase().replace(/[^a-z']/g,'')), extra=[];
+  const hit=findForm(toks.join(' '),w);
+  if(hit){ const head=low[hit.i];
+    const alt=shuffle([...new Set(C.forms(w).map(f=>f.split(' ')[0]))].filter(f=>f!==head&&!low.includes(f)))[0];
+    if(alt) extra.push(likeTok(toks[hit.i].replace(/[,;:]$/,''),alt).replace(/^[A-Z]/,c=>hit.i===0?c:c.toLowerCase()));
+    const part=C.particle(w);
+    if(part){ const p=shuffle((w.pd||['up','off','on']).filter(x=>x!==part&&!low.includes(x)))[0]; if(p) extra.push(p); } }
+  if(extra.length<2){ const cand=shuffle(low.map((x,i)=>[x,i]).filter(([x])=>GRAM_SWAP[x]&&!low.includes(GRAM_SWAP[x])));
+    if(cand.length){ const [x,i]=cand[0]; extra.push(likeTok(toks[i].replace(/[,;:]$/,''),GRAM_SWAP[x])); } }
+  return extra.slice(0,2);
+}
+// English sentences that are almost the given one but wrong: a similar word, a wrong particle, a wrong form, a negation
+const NEG={can:"can't","can't":'can',is:"isn't","isn't":'is',are:"aren't","aren't":'are',do:"don't",does:"doesn't","doesn't":'does',will:"won't","won't":'will',was:"wasn't",were:"weren't",did:"didn't","didn't":'did'};
+function nearEnglish(sentence,w){
+  const toks=sentence.split(/\s+/), hit=findForm(sentence,w); if(!hit) return [];
+  const fi=Math.max(0,C.forms(w).indexOf(hit.form)), low=toks.map(x=>x.toLowerCase().replace(/[^a-z']/g,''));
+  const put=(i,j,form,split)=>{ const r=toks.slice(), f=form.split(' ');
+    if(split&&f.length===2){ r[i]=likeTok(toks[i],f[0]); r[j]=likeTok(toks[j],f[1]); }
+    else { const words=f.slice(); words[0]=likeTok(toks[i],words[0]).replace(/[^A-Za-z']+$/,''); const tail=(toks[j].match(/[^A-Za-z']+$/)||[''])[0];
+      r.splice(i,j-i+1,words.join(' ')+tail); }
+    return r.join(' '); };
+  const groups=[[],[],[],[]];
+  // 1. a similar word (sim, or a word of the same list with the same part of speech), in the same form
+  const pool=C.allWords().filter(x=>x.id!==w.id&&!clash(w,x)), sims=pool.filter(x=>w.sim.includes(x.id));
+  const same=shuffle(pool.filter(x=>!sims.includes(x)&&x.pos===w.pos&&x.lists.some(l=>w.lists.includes(l))));
+  sims.concat(same).forEach(x=>{ const fx=C.forms(x); const f=fx[Math.min(fi,fx.length-1)]; if(f) groups[0].push(put(hit.i,hit.j,f,hit.split&&f.includes(' '))); });
+  // 2. a wrong particle
+  const part=C.particle(w); if(part) (w.pd||[]).forEach(p=>{ const f=hit.form.replace(new RegExp(part+'$'),p); groups[1].push(put(hit.i,hit.j,f,hit.split)); });
+  // 3. a wrong form (tense / person)
+  C.forms(w).forEach(f=>{ if(f!==hit.form) groups[2].push(put(hit.i,hit.j,f,hit.split)); });
+  // 4. the opposite meaning: a negation
+  low.forEach((x,i)=>{ if(NEG[x]){ const r=toks.slice(); r[i]=likeTok(toks[i],NEG[x]); groups[3].push(r.join(' ')); } });
+  if(/^don't$/i.test(toks[0])&&toks[1]){ groups[3].push([capFirst(toks[1])].concat(toks.slice(2)).join(' ')); }
+  const out=[]; const add=s=>{ if(s&&s!==sentence&&!out.includes(s)) out.push(s); };
+  const gs=groups.map(shuffle); for(let k=0;k<3;k++) gs.forEach(g=>{ if(out.length<3&&g[k]) add(g[k]); });
+  return out;
+}
+/* ---------- unseen (D7) ---------- */
+function unseenAll(){
+  const ws=C.allWords(), ids=new Set(ws.map(w=>w.id)), out=[];
+  UNSEEN_BUILTIN.forEach(p=>{ const blanks=[...p.text.matchAll(/\{([a-z0-9_']+)\|([^}]+)\}/g)].map(m=>m[1]); if(blanks.every(id=>ids.has(id))) out.push(Object.assign({blanks},p)); });
+  // lists with no written passage: passages from their example sentences
+  const covered=new Set(out.flatMap(p=>p.lists)); const lists=[...new Set(ws.flatMap(w=>w.lists))].filter(l=>!covered.has(l));
+  lists.forEach(l=>unseenAuto(ws.filter(w=>w.lists.includes(l)),l).forEach(p=>out.push(p)));
+  return out;
+}
+// up to 3 passages of 5 sentences, each sentence with one word of the list in it (in whatever form it has there)
+function unseenAuto(ws,list){
+  const items=shuffle(ws.flatMap(w=>w.ex.filter(e=>e[1]).map(e=>({w,e,hit:findForm(e[0],w)})).filter(x=>x.hit&&!x.hit.split)));
+  const out=[];
+  // two look-alike words in one auto passage could both fit a blank: keep them apart when the list allows
+  const simIds=w=>new Set(w.sim.map(x=>C.word(x)).filter(Boolean).map(x=>x.id));
+  const near=(a,b)=>simIds(a).has(b.id)||simIds(b).has(a.id)||clash(a,b);
+  for(let n=0;n<3;n++){ const used=new Set(), pick=[];
+    for(const strict of [true,false]) for(const it of items){ if(pick.length>=5) break; if(used.has(it.w.id)||it.used) continue;
+      if(strict&&pick.some(x=>near(x.w,it.w))) continue; used.add(it.w.id); it.used=true; pick.push(it); }
+    if(pick.length<4) break;
+    const text=pick.map(({w,e,hit})=>{ const toks=e[0].split(/\s+/); const a=toks.slice(0,hit.i).join(' '), m=toks.slice(hit.i,hit.j+1).join(' '), b=toks.slice(hit.j+1).join(' ');
+      const lead=(m.match(/^[^A-Za-z']+/)||[''])[0], tail=(m.match(/[^A-Za-z']+$/)||[''])[0], core=m.slice(lead.length,m.length-tail.length);
+      return [a,lead+'{'+w.id+'|'+core+'}'+tail,b].filter(Boolean).join(' '); }).join(' ');
+    out.push({id:'auto_'+list+'_'+n,lists:[list],title:'Unseen',auto:true,avoid:[],text,he:pick.map(x=>x.e[1]).join(' '),blanks:pick.map(x=>x.w.id)}); }
+  return out;
+}
+let _unseenKey='', _unseenAll=[];
+function unseenFor(w){
+  const key=C.allWords().length+'|'+(S.state.lists||[]).length; if(key!==_unseenKey){ _unseenKey=key; _unseenAll=unseenAll(); }
+  const active=new Set((POOL||C.words()).map(x=>x.id));
+  return _unseenAll.filter(p=>p.blanks.includes(w.id)&&p.blanks.filter(id=>active.has(id)).length>=Math.min(4,p.blanks.length));
+}
+function unseenQuestion(p){
+  const parts=[], blanks=[]; let last=0;
+  for(const m of p.text.matchAll(/\{([a-z0-9_']+)\|([^}]+)\}/g)){ parts.push(p.text.slice(last,m.index)); const w=C.word(m[1]); if(!w) return null;
+    blanks.push({w,form:m[2],k:blanks.length}); parts.push(null); last=m.index+m[0].length; }
+  parts.push(p.text.slice(last));
+  const answers=blanks.map(b=>b.form.toLowerCase()), avoid=new Set((p.avoid||[]).map(s=>s.toLowerCase()));
+  // wrong tiles: another form of each word, and the same form of a similar word
+  const wrong=[]; const ok=f=>f&&!answers.includes(f)&&!avoid.has(f)&&!wrong.includes(f);
+  shuffle(blanks).forEach(b=>{ const fs=C.forms(b.w), fi=Math.max(0,fs.indexOf(b.form.toLowerCase()));
+    const alt=shuffle(fs.filter(ok))[0]; if(alt) wrong.push(alt);
+    const sim=!p.auto&&b.w.sim.map(id=>C.word(id)).filter(Boolean)[0]; if(sim){ const sf=C.forms(sim); const f=sf[Math.min(fi,sf.length-1)]; if(ok(f)) wrong.push(f); } });
+  const nWrong=Math.min(wrong.length,Math.max(3,Math.ceil(blanks.length*.9)));
+  const bank=shuffle(answers.concat(shuffle(wrong).slice(0,nWrong)));
+  return {kind:'cloze',instr:'קראי את הקטע ובחרי לכל מקום את המילה בצורה הנכונה',passage:p,parts,blanks,bank,words:[...new Map(blanks.map(b=>[b.w.id,b.w])).values()]};
+}
+
 
 /* ---------- studios ---------- */
 const STUDIOS={
   ballet:{he:'בלט קלאסי',en:'Classical Ballet',color:'#b48cff',color2:'#ff9fd2',gens:['A1','A2'],bpm:84,family:'A',tag:'שמיעה וזיהוי'},
   hiphop:{he:'היפ הופ',en:'Hip Hop',color:'#7b5cff',color2:'#ffd23f',gens:['B1','B2'],bpm:95,family:'B',tag:'באטל משמעות'},
   jazz:{he:'ג׳אז',en:'Jazz',color:'#ffcf3f',color2:'#ff7a59',gens:['C1','C2'],bpm:120,family:'C',tag:'איות'},
-  contemporary:{he:'מודרני',en:'Contemporary',color:'#3fc6c0',color2:'#8fe3c8',gens:['D1','D4','D5','D2','D3'],bpm:72,family:'D',tag:'משפטים וקריאה'},
+  contemporary:{he:'מודרני',en:'Contemporary',color:'#3fc6c0',color2:'#8fe3c8',gens:['D1','D4','D5','D2','D6','D7','D3'],bpm:72,family:'D',tag:'משפטים וקריאה'},
 };
 const studioOfGen=g=>STYLES.find(s=>STUDIOS[s].gens.includes(g));
 
@@ -946,7 +1205,7 @@ function newSession(type,o={}){
     results:[],points:0,combo:0,bestCombo:0,start:Date.now(),practiced:new Set(),wrongWords:new Set()};
   POOL=o.list?C.words(o.list):null;
   if(type==='show'){ ses.total=15; ses.noHints=true; ses.noRetry=true; }
-  else if(type==='studio'){ ses.total=o.gen==='D3'?3:10; }
+  else if(type==='studio'){ ses.total=o.gen==='D3'||o.gen==='D7'?3:10; }
   else { ses.total=Math.max(8,Math.round(S.state.settings.minutes*2.6)); }
   return ses;
 }
@@ -973,7 +1232,7 @@ function pickWord(ses){
 function allowedGens(ses){
   if(ses.gen) return [ses.gen];
   if(ses.type==='studio') return STUDIOS[ses.studio].gens;
-  if(ses.type==='show') return ['A1','A2','B1','B2','C1','C2','D1','D2','D4','D5'];
+  if(ses.type==='show') return ['A1','A2','B1','B2','C1','C2','D1','D2','D4','D5','D6'];
   return Object.keys(GEN);
 }
 function pickGen(ses,w){
@@ -981,12 +1240,13 @@ function pickGen(ses,w){
   const rg=ses.recentGens; if(gens.length>1&&rg.length>=2&&rg[rg.length-1]===rg[rg.length-2]) gens=gens.filter(g=>g!==rg[rg.length-1]);
   if(ses.type==='daily'){ // memory at most once, and not in the first questions
     if(ses.qi<4||rg.includes('D3')) gens=gens.filter(g=>g!=='D3');
+    if(ses.qi<5||rg.includes('D7')) gens=gens.filter(g=>g!=='D7');
   }
   if(!gens.length) return null;
   const fresh=!(E.peek('w.'+w.id)||{}).att;
   const weight=g=>{ let s=1+(1-E.famMastery(w.id,FAMILY[g]))*2;
     if(fresh&&(g==='A1'||g==='B1'||g==='D2')) s+=3;      // a new word starts with recognition
-    if(fresh&&(g==='C1'||g==='D5'||g==='D3')) s*=.3;
+    if(fresh&&(g==='C1'||g==='D5'||g==='D3'||g==='D6'||g==='D7')) s*=.3;
     if(SENT.includes(g)&&E.level(w.id)>=2&&!Object.keys(E.genRecs(w.id)).some(k=>SENT.includes(k)&&E.peek('m.'+w.id+'.'+k).first>0)) s+=2.5; // push sentence use
     if(rg[rg.length-1]===g) s*=.5;
     return s; };
@@ -1016,9 +1276,9 @@ function nextQuestion(ses){
 }
 // a wrong answer comes back after 2-4 other questions, with another game of the same kind when possible
 function scheduleRetry(ses,q){
-  if(ses.noRetry||q.kind==='memory') return;
+  if(ses.noRetry||q.kind==='memory'||q.kind==='cloze') return;
   if(ses.retry.some(r=>r.id===q.w.id)) return;
-  const fam=allowedGens(ses).filter(g=>FAMILY[g]===q.fam&&g!==q.gen&&GEN[g].can(q.w)&&g!=='D3');
+  const fam=allowedGens(ses).filter(g=>FAMILY[g]===q.fam&&g!==q.gen&&GEN[g].can(q.w)&&g!=='D3'&&g!=='D7');
   ses.retry.push({id:q.w.id,gen:fam.length?rnd(fam):q.gen,at:ses.qi+2+Math.floor(Math.random()*3)});
 }
 
@@ -1944,7 +2204,7 @@ function ShowPick(){
 }
 
 /* ================= STUDIO SCREEN ================= */
-const GEN_ICON={A1:IC.speaker,A2:IC.music,B1:IC.sparkle,B2:IC.refresh,C1:'abc',C2:'a_c',D1:'___',D2:IC.book,D3:IC.half,D4:IC.check,D5:'1·2·3'};
+const GEN_ICON={A1:IC.speaker,A2:IC.music,B1:IC.sparkle,B2:IC.refresh,C1:'abc',C2:'a_c',D1:'___',D2:IC.book,D3:IC.half,D4:IC.check,D5:'1·2·3',D6:'א→A',D7:'¶'};
 function Studio(style){
   const st=STUDIOS[style]; S.state.lastStudio=style; S.save();
   Audio_.Music.want(style);
@@ -2023,6 +2283,7 @@ function promptHTML(q){
     case 'gap': { const s=w.en.toLowerCase(); return `<div class="gapword">${s.split('').map((c,i)=>p.idx.includes(i)?(i===p.idx[0]?`<span class="gap" id="gap">?</span>`:''):`<span>${esc(c)}</span>`).join('')}</div><div class="subhe">${esc(w.he)}</div>${spk(w.en)}`; }
     case 'blank': { const b=p.b; return `<div class="sentence en" lang="en">${esc(b.before)}<span class="blank" id="blank">&nbsp;</span>${esc(b.after)}</div>`; }
     case 'sent': return `<div class="sentence en" lang="en">${hlWord(p.text,w.en)}</div>${spk(p.text)}`;
+    case 'heSent': return `<div class="hebsent he">${esc(p.text)}</div>`;
   }
   return '';
 }
@@ -2036,6 +2297,7 @@ function optHTML(q,o,i){
   else if(o.t==='letters') face=`<span class="en" lang="en">${esc(o.text)}</span>`;
   else if(o.t==='sent') face=`<span lang="en">${hlWord(o.text,o.hl)}</span>`;
   else if(o.t==='heSent') face=`<span>${esc(o.text)}</span>`;
+  else if(o.t==='enSent') face=`<span class="en" lang="en">${esc(o.text)}</span>`;
   return `<button class="opt ${cls}" data-id="${esc(o.id)}" aria-label="אפשרות ${i+1}">${face}</button>`;
 }
 function renderQ(q){
@@ -2043,23 +2305,26 @@ function renderQ(q){
   const show=G.ses.noHints;
   let answers='', tools='';
   if(q.kind==='choice'){
-    answers=`${q.timer?`<div class="timer"><i style="animation-duration:${q.timer}ms"></i></div>`:''}<div class="opts ${q.wide||q.opts.some(o=>o.t==='sent'||o.t==='heSent')?'wide':''}" id="opts">${q.opts.map((o,i)=>optHTML(q,o,i)).join('')}</div>${q.confirm?`<div class="confirm"><button class="btn primary" id="confirm" hidden>זו התשובה</button></div>`:''}`;
+    answers=`${q.timer?`<div class="timer"><i style="animation-duration:${q.timer}ms"></i></div>`:''}<div class="opts ${q.wide||q.opts.some(o=>o.t==='sent'||o.t==='heSent'||o.t==='enSent')?'wide':''}" id="opts">${q.opts.map((o,i)=>optHTML(q,o,i)).join('')}</div>${q.confirm?`<div class="confirm"><button class="btn primary" id="confirm" hidden>זו התשובה</button></div>`:''}`;
     if(!show&&q.opts.length>=4) tools+=`<button class="tool" id="half">${IC.half} חצי-חצי</button>`;
   } else if(q.kind==='tiles'){
     const order=q.mode==='order';
     answers=`<div class="slots ${order?'order':''}" id="slots">${q.target.map(()=>'<span class="slot"></span>').join('')}${order&&q.end?`<span class="endp" style="font-size:22px;font-weight:800;align-self:flex-end">${esc(q.end)}</span>`:''}</div>
       <div class="tiles" id="tiles">${q.tiles.map((t,i)=>`<button class="tile${order?' word':''}" data-i="${i}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     if(!show) tools+=`<button class="tool" id="tileHint">${IC.bulb} ${order?'רמז':'האות הבאה'}</button>`;
+  } else if(q.kind==='cloze'){
+    answers=`<div class="tiles bank" id="bank">${q.bank.map((t,i)=>`<button class="tile word" data-i="${i}" data-t="${esc(t)}" lang="en">${esc(t)}</button>`).join('')}</div>`;
+    if(!show) tools+=`<button class="tool" id="clozeHint">${IC.bulb} רמז</button>`;
   } else if(q.kind==='memory'){
     answers=`<div class="mem" id="mem">${q.cards.map((c,i)=>`<button class="card" data-i="${i}" aria-label="קלף"><span class="fc">${IC.sparkle}</span><span class="bc">${c.side==='en'?`<span class="en" lang="en">${esc(c.w.en)}</span>`:`<span class="he">${esc(c.w.he)}</span>`}</span></button>`).join('')}</div>`;
   }
-  const html=`<div class="qcard glass${q.kind==='memory'?' compact':''}" style="--c:${st.color}"><div class="qtag"><i></i>${esc(st.he)} · ${esc(gname)}</div><p class="instr">${esc(q.instr)}</p>
-    ${q.kind==='memory'?'':`<div class="prompt">${promptHTML(q)}</div>`}</div>
+  const html=`<div class="qcard glass${q.kind==='memory'?' compact':''}${q.kind==='cloze'?' cloze':''}" style="--c:${st.color}"><div class="qtag"><i></i>${esc(st.he)} · ${esc(gname)}</div><p class="instr">${esc(q.instr)}</p>
+    ${q.kind==='memory'?'':q.kind==='cloze'?clozeHTML(q):`<div class="prompt">${promptHTML(q)}</div>`}</div>
     <div class="answers">${answers}${tools?`<div class="tools">${tools}</div>`:''}</div><div id="fb"></div>`;
   const stg=$('#stage'); stg.innerHTML=html; stg.classList.remove('in'); void stg.offsetWidth;
   stg.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:RM?1:260,easing:'ease-out'});
   $$('.wordpill .en, .opt .en').forEach(n=>fitText(n,13));
-  if(q.kind==='choice') bindChoice(q); else if(q.kind==='tiles') bindTiles(q); else bindMemory(q);
+  if(q.kind==='choice') bindChoice(q); else if(q.kind==='tiles') bindTiles(q); else if(q.kind==='cloze') bindCloze(q); else bindMemory(q);
   fitStage();
 }
 
@@ -2132,6 +2397,47 @@ function finishMemory(q,miss){
   G.ses.results.push(perfect?'first':'assisted'); addPoints(pts);
   if(G.dancer) G.dancer.react('correct'); Audio_.sfx('combo'); confetti(30);
   $('#fb').innerHTML=`<div class="feedback good"><h4>${perfect?'זיכרון של אלופה!':'מצאת את כל הזוגות!'}</h4><p class="fb-ex">+${pts} נקודות</p></div><div class="nextrow"><button class="btn primary" id="nextBtn">הבא ${IC.next}</button></div>`;
+  $('#nextBtn').onclick=nextQ; drawDots(); fitStage();
+}
+
+/* ---------- unseen: fill the blanks of a passage from a word bank (D7) ---------- */
+function clozeHTML(q){
+  let k=0;
+  const body=q.parts.map(s=>s!==null?esc(s):(()=>{ const b=q.blanks[k++]; return `<button class="cz${b.k===0?' act':''}" data-b="${b.k}"><i>${b.k+1}</i><span>&nbsp;</span></button>`; })()).join('');
+  return `<div class="passage en" lang="en"><h4>${esc(q.passage.title)}</h4><p>${body}</p></div>`;
+}
+function bindCloze(q){
+  const st=q.blanks.map(()=>({tries:0,hint:false,done:false,res:null})); let act=0;
+  const btn=k=>$(`.cz[data-b="${k}"]`);
+  const setAct=k=>{ act=k; $$('.cz').forEach(n=>n.classList.toggle('act',+n.dataset.b===k)); };
+  const nextOpen=()=>{ for(let d=1;d<=q.blanks.length;d++){ const k=(act+d)%q.blanks.length; if(!st[k].done) return k; } return -1; };
+  const same=(a,b)=>a.toLowerCase()===b.toLowerCase();
+  const fill=(k,res,tile)=>{ const b=q.blanks[k], n=btn(k); st[k].done=true; st[k].res=res;
+    n.querySelector('span').textContent=b.form; n.classList.add('f',res==='first'?'ok':res==='assisted'?'mid':'shown'); n.classList.toggle('act',false);
+    if(tile) tile.classList.add('used'); Audio_.sfx(res==='taught'?'hmm':'tile');
+    const nx=nextOpen(); if(nx>=0) setAct(nx); else { q.done=true; setTimeout(()=>finishCloze(q,st),400); } };
+  $('.passage').addEventListener('click',e=>{ const c=e.target.closest('.cz'); if(!c||q.done) return; const k=+c.dataset.b; if(!st[k].done){ setAct(k); Audio_.sfx('tap'); } });
+  $('#bank').addEventListener('click',e=>{ const t=e.target.closest('.tile'); if(!t||q.done||t.classList.contains('used')) return;
+    const b=q.blanks[act];
+    if(same(t.dataset.t,b.form)) fill(act,st[act].tries===0&&!st[act].hint?'first':'assisted',t);
+    else { st[act].tries++; q.tries++; t.classList.toggle('no',false); void t.offsetWidth; t.classList.add('no'); Audio_.sfx('shake');
+      if(st[act].tries>=2){ if(G.dancer) G.dancer.react('wrong'); const right=$$('#bank .tile:not(.used)').find(x=>same(x.dataset.t,b.form)); fill(act,'taught',right); }
+      else toast(rnd(THINK),'',1100); } });
+  const h=$('#clozeHint'); if(h) h.onclick=()=>{ if(q.done) return; const b=q.blanks[act]; const t=$$('#bank .tile:not(.used)').find(x=>same(x.dataset.t,b.form)); if(!t) return;
+    st[act].hint=true; t.classList.add('hint'); setTimeout(()=>t.classList.toggle('hint',false),1200); };
+}
+function finishCloze(q,st){
+  const ses=G.ses; let pts=0, firsts=0;
+  q.blanks.forEach((b,k)=>{ const r=st[k].res; E.record(b.w.id,'D7',r,{wrongs:st[k].tries,hint:st[k].hint}); ses.practiced.add(b.w.id);
+    if(r==='first'){ pts+=10; firsts++; } else if(r==='assisted') pts+=5; if(r!=='first') ses.wrongWords.add(b.w.id); });
+  const c=S.state.counters; c.unseen=c.unseen||{}; c.unseen[q.passage.id]=(c.unseen[q.passage.id]||0)+1;
+  const all=firsts===q.blanks.length; ses.results.push(all?'first':firsts>=q.blanks.length/2?'assisted':'taught'); addPoints(pts);
+  const bk=$('#bank'); if(bk) bk.hidden=true; const ht=$('#clozeHint'); if(ht) ht.hidden=true;
+  if(G.dancer) G.dancer.react(all?'correct':'bow'); Audio_.sfx(all?'combo':'correct'); if(all) confetti(30);
+  $('#fb').innerHTML=`<div class="feedback ${all?'good':'learn'}"><h4>${all?'Unseen מושלם!':`${firsts} מתוך ${q.blanks.length} בניסיון הראשון`}</h4>
+    <p class="fb-ex">+${pts} נקודות</p><div class="fb-he he">${esc(q.passage.he||'')}</div>
+    <button class="spk" id="clozeSay" aria-label="השמעת הקטע">${IC.speaker}</button></div><div class="nextrow"><button class="btn primary" id="nextBtn">הבא ${IC.next}</button></div>`;
+  $('#clozeSay').onclick=()=>sayEn(q.passage.text.replace(/\{[^|]+\|([^}]+)\}/g,'$1'));
   $('#nextBtn').onclick=nextQ; drawDots(); fitStage();
 }
 
@@ -2338,7 +2644,7 @@ function Parent(sec){
       <p>${S.persistent?'ההתקדמות נשמרת בדפדפן הזה.':'⚠️ הדפדפן הזה לא שומר נתונים (מצב פרטי או דפדפן פנימי של אפליקציה). כדאי לפתוח בספארי.'}</p>
       <div class="btnrow"><button class="btn ghost small" id="bExp">ייצוא גיבוי</button><button class="btn ghost small" id="bImp">ייבוא גיבוי</button><button class="btn danger small" id="bReset">איפוס התקדמות</button></div>
     </div>
-    <p class="ver">${APP_NAME} · גרסה 2026-12-21 09:22</p>
+    <p class="ver">${APP_NAME} · גרסה 2026-12-21 09:45</p>
   </div>`);
   mount(node,'parent');
   if(sec) setTimeout(()=>{ const n=$('#'+sec); if(n) n.scrollIntoView({block:'start'}); },50);
