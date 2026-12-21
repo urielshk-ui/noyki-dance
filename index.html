@@ -365,12 +365,13 @@ mark{background:none;color:var(--gold);font-weight:800}
 .sw.lock .art{opacity:.42;filter:grayscale(.55)}
 .sw .lk{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;background:rgba(10,6,30,.82);border-radius:8px;padding:2px 6px;white-space:nowrap;display:flex;gap:3px;align-items:center;color:#ffe7a3}
 .sw .lk .ic{width:10px;height:10px;color:var(--gold)}
+.sw .lk>span{display:flex;gap:3px;align-items:center}
+.sw .lk.two{flex-direction:column;gap:0;line-height:1.15;padding:2px 6px 1px}
 .sw .ck{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#3a2200;display:grid;place-items:center;z-index:2}
 .sw .ck .ic{width:13px;height:13px}
 .tier{position:absolute;top:4px;right:4px;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:6px;color:#fff;z-index:2}
 .t-bronze{background:#a8632f}.t-silver{background:#a9b2c0;color:#1d2230}.t-gold{background:#d4a017;color:#2a1a00}.t-rosegold{background:#c97566}
 .t-holo{background:linear-gradient(90deg,#ff8fd8,#6fe7ff,#ffe68a);color:#2a1660}
-.more{grid-column:1/-1;font-size:12.5px;color:var(--muted);padding:2px 4px}
 .sw .none{font-size:14px;font-weight:700;color:var(--muted)}
 .lthumb{position:relative;display:block;width:100%;aspect-ratio:660/600}
 .lthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:opacity .2s}
@@ -523,6 +524,9 @@ const EDITION='noyki';
 const BUILTIN_GH_TOKEN='';
 const APP_NAME='NOYKI · Dance English';
 const STYLES=['ballet','hiphop','jazz','contemporary'];
+// Parent area password. Only its SHA-256 (with a prefix) is stored, so the published page does not show it.
+// To change it:  python3 -c "import hashlib;print(hashlib.sha256(b'noyki-parent:NEWPASSWORD').hexdigest())"
+const PARENT_PIN_SHA='80b6d9d4bb292b68f4a210ee5acaa8d05a7f47ad2d18a3e67d687a5ccb2576a3';
 
 /* ================= WORD LISTS (built-in) =================
    Every word: en, he, heAlt[] (other accepted meanings), pos, cat, list, ex[[en,he],...] (example sentences),
@@ -534,7 +538,6 @@ const STYLES=['ballet','hiphop','jazz','contemporary'];
 const LISTS_BUILTIN=[
   {id:'wp1',name:'Word Power 1 · give and down',src:'ספר הלימוד, Word Power 1'},
   {id:'wp2',name:'Word Power 2 · Cooking and eating',src:'ספר הלימוד, Word Power 2'},
-  {id:'demo',name:'רשימת הדגמה (אפשר למחוק)',src:'הדגמה',demo:true},
 ];
 const WORDS_BUILTIN=[
   // ---- Word Power 1: give and down (phrasal verbs) ----
@@ -599,50 +602,6 @@ const WORDS_BUILTIN=[
    ex:[["Don't eat too much chocolate.",'אל תאכלי יותר מדי שוקולד.'],
        ['There is too much salt in this soup.','יש יותר מדי מלח במרק הזה.'],
        ['We have too much homework today.','יש לנו יותר מדי שיעורי בית היום.']]},
-  // ---- demo list: dance and daily life (placeholder, can be deleted in the parent area) ----
-  {en:'stage',he:'במה',pos:'noun',cat:'dance',list:'demo',pic:'stage',ex:[['She dances on the big stage.','היא רוקדת על הבמה הגדולה.'],['The stage has bright lights.','לבמה יש אורות חזקים.']]},
-  {en:'practice',he:'להתאמן',heAlt:['לתרגל'],pos:'verb',cat:'dance',list:'demo',ex:[['I practice every day after school.','אני מתאמנת כל יום אחרי בית הספר.'],['We practice the new dance together.','אנחנו מתאמנות על הריקוד החדש ביחד.']]},
-  {en:'costume',he:'תלבושת',heAlt:['תחפושת'],pos:'noun',cat:'dance',list:'demo',pic:'costume',avoid:['dress'],ex:[['My costume is purple and silver.','התלבושת שלי סגולה וכסופה.'],['Put on your costume before the show.','לבשי את התלבושת לפני ההופעה.']]},
-  {en:'audience',he:'קהל',pos:'noun',cat:'dance',list:'demo',ex:[['The audience is clapping.','הקהל מוחא כפיים.'],['There is a big audience tonight.','יש קהל גדול הערב.']]},
-  {en:'music',he:'מוזיקה',pos:'noun',cat:'dance',list:'demo',pic:'music',avoid:['song','rhythm'],ex:[['Turn on the music, please.','הדליקי את המוזיקה, בבקשה.'],['I dance to the music.','אני רוקדת לפי המוזיקה.']]},
-  {en:'rhythm',he:'קצב',pos:'noun',cat:'dance',list:'demo',avoid:['music'],ex:[['Clap your hands to the rhythm.','מחאי כפיים לפי הקצב.'],['This song has a fast rhythm.','לשיר הזה יש קצב מהיר.']]},
-  {en:'turn',he:'להסתובב',heAlt:['לסובב'],pos:'verb',cat:'dance',list:'demo',ex:[['Turn to the left and jump.','הסתובבי שמאלה וקפצי.'],['Can you turn on one foot?','את יכולה להסתובב על רגל אחת?']]},
-  {en:'jump',he:'לקפוץ',pos:'verb',cat:'dance',list:'demo',ex:[['I can jump very high.','אני יכולה לקפוץ ממש גבוה.'],['Jump and land softly.','קפצי ונחתי בעדינות.']]},
-  {en:'brave',he:'אמיץ',heAlt:['אמיצה'],pos:'adjective',cat:'feelings',list:'demo',avoid:['strong'],ex:[['Be brave and try again.','היי אמיצה ונסי שוב.'],['You are so brave!','את כל כך אמיצה!']]},
-  {en:'proud',he:'גאה',pos:'adjective',cat:'feelings',list:'demo',ex:[['I am proud of you.','אני גאה בך.'],['My parents are proud of me.','ההורים שלי גאים בי.']]},
-  {en:'tired',he:'עייף',heAlt:['עייפה'],pos:'adjective',cat:'feelings',list:'demo',ex:[['I am tired after the show.','אני עייפה אחרי ההופעה.'],['The dancers are tired but happy.','הרקדניות עייפות אבל שמחות.']]},
-  {en:'together',he:'ביחד',heAlt:['יחד'],pos:'adverb',cat:'time',list:'demo',ex:[['We dance together.','אנחנו רוקדות ביחד.'],["Let's sing together.",'בואו נשיר ביחד.']]},
-  {en:'before',he:'לפני',pos:'preposition',cat:'time',list:'demo',sim:['after'],ex:[['Wash your hands before dinner.','שטפי ידיים לפני ארוחת הערב.'],['Drink water before the class.','שתי מים לפני השיעור.']]},
-  {en:'after',he:'אחרי',pos:'preposition',cat:'time',list:'demo',sim:['before'],ex:[['We eat after the show.','אנחנו אוכלים אחרי ההופעה.'],['I do my homework after school.','אני מכינה שיעורי בית אחרי בית הספר.']]},
-  {en:'always',he:'תמיד',pos:'adverb',cat:'time',list:'demo',sim:['never'],ex:[['I always practice on Sunday.','אני תמיד מתאמנת ביום ראשון.'],['She is always on time.','היא תמיד מגיעה בזמן.']]},
-  {en:'never',he:'אף פעם',heAlt:['אף פעם לא'],pos:'adverb',cat:'time',list:'demo',sim:['always'],ex:[['I never give up.','אני אף פעם לא מוותרת.'],['He never eats fish.','הוא אף פעם לא אוכל דגים.']]},
-  {en:'mirror',he:'מראה',pos:'noun',cat:'dance',list:'demo',pic:'mirror',ex:[['Look in the mirror and smile.','הסתכלי במראה וחייכי.'],['The studio has a big mirror.','בסטודיו יש מראה גדולה.']]},
-  {en:'ticket',he:'כרטיס',pos:'noun',cat:'dance',list:'demo',pic:'ticket',ex:[['I have a ticket for the show.','יש לי כרטיס להופעה.'],['Where is your ticket?','איפה הכרטיס שלך?']]},
-  {en:'shoes',he:'נעליים',pos:'noun',cat:'dance',list:'demo',pic:'shoes',ex:[['My dance shoes are pink.','נעלי הריקוד שלי ורודות.'],['Put on your shoes.','נעלי את הנעליים.']]},
-  {en:'show',he:'הופעה',heAlt:['מופע'],pos:'noun',cat:'dance',list:'demo',ex:[['The show starts at seven.','ההופעה מתחילה בשבע.'],['We have a show tonight.','יש לנו הופעה הערב.']]},
-  {en:'teacher',he:'מורה',pos:'noun',cat:'people',list:'demo',ex:[['My dance teacher is very kind.','המורה שלי לריקוד נחמדה מאוד.'],['Listen to the teacher.','הקשיבי למורה.']]},
-  {en:'friend',he:'חבר',heAlt:['חברה'],pos:'noun',cat:'people',list:'demo',ex:[['My friend dances with me.','החברה שלי רוקדת איתי.'],['She is my best friend.','היא החברה הכי טובה שלי.']]},
-  {en:'ready',he:'מוכן',heAlt:['מוכנה'],pos:'adjective',cat:'feelings',list:'demo',ex:[['Are you ready for the show?','את מוכנה להופעה?'],['I am ready to dance.','אני מוכנה לרקוד.']]},
-  {en:'quickly',he:'מהר',heAlt:['במהירות'],pos:'adverb',cat:'time',list:'demo',sim:['slowly'],ex:[['Run quickly to the stage!','רוצי מהר לבמה!'],['She learns new steps quickly.','היא לומדת צעדים חדשים מהר.']]},
-  {en:'slowly',he:'לאט',heAlt:['באיטיות'],pos:'adverb',cat:'time',list:'demo',sim:['quickly'],ex:[['Move your arms slowly.','הזיזי את הידיים לאט.'],['Walk slowly on the wet floor.','לכי לאט על הרצפה הרטובה.']]},
-  {en:'early',he:'מוקדם',pos:'adverb',cat:'time',list:'demo',sim:['late'],ex:[['I wake up early on Monday.','אני קמה מוקדם ביום שני.'],['Come early to the class.','בואי מוקדם לשיעור.']]},
-  {en:'late',he:'מאוחר',heAlt:['מאחר'],pos:'adverb',cat:'time',list:'demo',sim:['early'],ex:[["Don't be late for the show.",'אל תאחרי להופעה.'],["It is late. Let's go home.",'מאוחר. בואו נלך הביתה.']]},
-  {en:'nervous',he:'לחוץ',heAlt:['לחוצה','מתוח','עצבני'],pos:'adjective',cat:'feelings',list:'demo',ex:[['I feel nervous before a show.','אני מרגישה לחוצה לפני הופעה.'],["Don't be nervous. You can do it!",'אל תהיי לחוצה. את יכולה!']]},
-  {en:'remember',he:'לזכור',pos:'verb',cat:'school',list:'demo',sim:['forget'],ex:[['Remember to bring your shoes.','זכרי להביא את הנעליים.'],['I remember all the steps.','אני זוכרת את כל הצעדים.']]},
-  {en:'forget',he:'לשכוח',pos:'verb',cat:'school',list:'demo',sim:['remember'],ex:[["Don't forget your water bottle.",'אל תשכחי את בקבוק המים.'],['I never forget my costume.','אני אף פעם לא שוכחת את התלבושת.']]},
-  {en:'begin',he:'להתחיל',pos:'verb',cat:'time',list:'demo',sim:['finish'],ex:[['The class will begin at five.','השיעור יתחיל בחמש.'],["Let's begin the dance.",'בואו נתחיל את הריקוד.']]},
-  {en:'finish',he:'לסיים',pos:'verb',cat:'time',list:'demo',sim:['begin'],ex:[['We finish the class at six.','אנחנו מסיימות את השיעור בשש.'],['I want to finish my homework.','אני רוצה לסיים את שיעורי הבית.']]},
-  {en:'strong',he:'חזק',heAlt:['חזקה'],pos:'adjective',cat:'feelings',list:'demo',avoid:['brave'],ex:[['Dancers have strong legs.','לרקדניות יש רגליים חזקות.'],['You are strong and fast.','את חזקה ומהירה.']]},
-  {en:'beautiful',he:'יפה',heAlt:['יפהפה'],pos:'adjective',cat:'feelings',list:'demo',ex:[['What a beautiful dance!','איזה ריקוד יפה!'],['The stage looks beautiful.','הבמה נראית יפה.']]},
-  {en:'clap',he:'למחוא כפיים',pos:'verb',cat:'dance',list:'demo',ex:[['Clap your hands!','מחאי כפיים!'],['The audience will clap for you.','הקהל ימחא לך כפיים.']]},
-  {en:'bow',he:'לקוד קידה',heAlt:['להשתחוות','קידה'],pos:'verb',cat:'dance',list:'demo',ex:[['At the end, we bow to the audience.','בסוף אנחנו קדות קידה לקהל.'],['Bow and smile.','קדי קידה וחייכי.']]},
-  {en:'song',he:'שיר',pos:'noun',cat:'dance',list:'demo',avoid:['music'],ex:[['This is my favourite song.','זה השיר האהוב עליי.'],['Sing the song with me.','שירי את השיר איתי.']]},
-  {en:'floor',he:'רצפה',pos:'noun',cat:'home',list:'demo',ex:[['Sit on the floor.','שבי על הרצפה.'],['The floor is made of wood.','הרצפה עשויה מעץ.']]},
-  {en:'light',he:'אור',heAlt:['מנורה'],pos:'noun',cat:'dance',list:'demo',pic:'light',ex:[['Turn off the light.','כבי את האור.'],['The light on the stage is blue.','האור על הבמה כחול.']]},
-  {en:'dress',he:'שמלה',pos:'noun',cat:'dance',list:'demo',pic:'dress',avoid:['costume'],ex:[['She has a green dress.','יש לה שמלה ירוקה.'],['I love your dress!','אני אוהבת את השמלה שלך!']]},
-  {en:'water',he:'מים',pos:'noun',cat:'food',list:'demo',pic:'water',ex:[['Drink some water.','שתי קצת מים.'],['The water is cold.','המים קרים.']]},
-  {en:'flower',he:'פרח',pos:'noun',cat:'home',list:'demo',pic:'flower',ex:[['I got a flower after the show.','קיבלתי פרח אחרי ההופעה.'],['This flower is red.','הפרח הזה אדום.']]},
-  {en:'step',he:'צעד',pos:'noun',cat:'dance',list:'demo',ex:[['Learn the first step.','למדי את הצעד הראשון.'],['Take one step forward.','עשי צעד אחד קדימה.']]},
 ];
 
 /* ================= STORAGE ================= */
@@ -992,7 +951,8 @@ function newSession(type,o={}){
   return ses;
 }
 function wordBuckets(ses){
-  const now=Date.now(); const words=(POOL||C.words());
+  // only words that at least one game of this session can ask about (e.g. no spelling of 'give in')
+  const now=Date.now(), gens=allowedGens(ses); const words=(POOL||C.words()).filter(w=>gens.some(g=>GEN[g].can(w)));
   const avoid=new Set(ses.recentWords.slice(-3));
   const due=[],fresh=[],review=[];
   words.forEach(w=>{ if(avoid.has(w.id)) return; const r=E.peek('w.'+w.id); const L=E.level(w.id);
@@ -1943,12 +1903,29 @@ function Settings(){
       $('#sParent',m).onclick=()=>{ m.remove(); parentGate(); };
     }});
 }
+// SHA-256 in plain JS (crypto.subtle is missing on file:// and in some in-app browsers)
+function sha256hex(str){
+  const K=[],H=[]; let n=2,c=0; const fr=x=>((x-Math.floor(x))*4294967296)|0;
+  while(c<64){ let p=true; for(let d=2;d*d<=n;d++) if(n%d===0){ p=false; break; } if(p){ if(c<8) H[c]=fr(Math.pow(n,1/2)); K[c++]=fr(Math.cbrt(n)); } n++; }
+  const b=unescape(encodeURIComponent(str)), l=b.length, w=[]; const m=[];
+  for(let i=0;i<l;i++) m[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
+  m[l>>2]|=0x80<<(24-(l%4)*8); const nb=((l+8)>>6)+1; m[nb*16-1]=l*8;
+  const r=(x,k)=>(x>>>k)|(x<<(32-k));
+  for(let j=0;j<nb*16;j+=16){ let [a,bb,cc,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){
+      if(i<16) w[i]=m[j+i]|0; else { const x=w[i-15], y=w[i-2]; w[i]=(w[i-16]+(r(x,7)^r(x,18)^(x>>>3))+w[i-7]+(r(y,17)^r(y,19)^(y>>>10)))|0; }
+      const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0, t2=((r(a,2)^r(a,13)^r(a,22))+((a&bb)^(a&cc)^(bb&cc)))|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=cc; cc=bb; bb=a; a=(t1+t2)|0; }
+    [a,bb,cc,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)|0); }
+  return H.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('');
+}
+const parentPinOK=pin=>sha256hex('noyki-parent:'+String(pin).replace(/\D/g,''))===PARENT_PIN_SHA;
 function parentGate(){
-  const a=6+Math.floor(Math.random()*4), b=6+Math.floor(Math.random()*4); let val=null;
-  modal(`<h3>אזור הורים</h3><p>כדי להיכנס: כמה זה ${a} × ${b}?</p><input id="gate" class="field" inputmode="numeric" dir="ltr" autocomplete="off">`,
-    [{t:'כניסה',v:'go'},{t:'ביטול',v:false}],{onOpen(m){ const inp=$('#gate',m); inp.addEventListener('input',()=>{ val=+inp.value; });
+  let val='';
+  modal(`<h3>אזור הורים</h3><p>הקלידו את סיסמת ההורים:</p><input id="gate" class="field" type="password" inputmode="numeric" dir="ltr" autocomplete="off">`,
+    [{t:'כניסה',v:'go'},{t:'ביטול',v:false}],{onOpen(m){ const inp=$('#gate',m); inp.addEventListener('input',()=>{ val=inp.value; });
       inp.onkeydown=e=>{ if(e.key==='Enter') $('.mbtns .btn',m).click(); }; setTimeout(()=>inp.focus(),120); }})
-    .then(v=>{ if(v!=='go') return; if(val===a*b) Parent(); else toast('לא נכון. נסו שוב.','warn'); });
+    .then(v=>{ if(v!=='go') return; if(parentPinOK(val)) Parent(); else toast('סיסמה לא נכונה.','warn'); });
 }
 
 /* ---------- the show: pick a list ---------- */
@@ -2234,7 +2211,7 @@ function End(ses){
 
 /* ================= LOCKER (חדר ההלבשה) =================
    One dancer: her look on top (dancing on the chosen stage), the next prize, then one panel per category with a
-   picture for every item. Open items can be worn right away; the next two locked ones show what they cost. */
+   picture for every item: all of them, open ones first, then every locked one in price order with what it costs. */
 const TIER_TAG={bronze:'ארד',silver:'כסף',gold:'זהב',rosegold:'זהב ורוד',holo:'הולוגרמה'};
 function Locker(){
   const st=S.state, lk=st.look, studio=st.lastStudio||'ballet';
@@ -2244,7 +2221,7 @@ function Locker(){
   const section=k=>{
     const all=CAT_VALUES[k]().map(v=>({k,v,open:isOpen(k,v),it:k==='medal'?MEDALS.find(m=>m[0]===v):ladderItem(k,v)}));
     const open=all.filter(x=>x.open), locked=all.filter(x=>!x.open).sort((a,b)=>costOf(a)-costOf(b));
-    const show=open.concat(locked.slice(0,k==='medal'?3:2)), hidden=locked.length-(show.length-open.length), cur=curOf(k);
+    const show=open.concat(locked), cur=curOf(k);
     const wide=k==='bg'||k==='medal';
     const note=k==='color'&&!paintable?`<p class="pnote">התלבושת הזו כבר מנצנצת בעצמה, אז הצבע לא משתנה עליה. הצבעים עובדים על התלבושות האחרות.</p>`
       :k==='accColor'&&!lk.acc?`<p class="pnote">בוחרים קודם אקססוריז, ואז צובעים אותו.</p>`
@@ -2253,8 +2230,7 @@ function Locker(){
       const on=cur===x.v, tier=(k==='color'||k==='accColor')&&TIER_TAG[x.v]?`<span class="tier t-${x.v}">${TIER_TAG[x.v]}</span>`:'';
       return `<button class="sw ${on?'on':''} ${x.open?'':'lock'}" data-k="${k}" data-v="${x.v}" aria-label="${esc(valueName(k,x.v))}${x.open?'':' (נעול)'}">
         <span class="art">${itemArt(k,x.v)}</span>${tier}
-        ${x.open?'':`<span class="lk" dir="ltr">${IC.lock}${costOf(x).toLocaleString('he-IL')}${trOf(x)?` · ${trOf(x)}🏆`:''}</span>`}${on?`<span class="ck">${IC.check}</span>`:''}</button>`; }).join('')}
-      ${hidden>0?`<span class="more">ועוד ${hidden} נעולים…</span>`:''}</div></section>`; };
+        ${x.open?'':`<span class="lk${trOf(x)?' two':''}" dir="ltr"><span>${IC.lock}${costOf(x).toLocaleString('he-IL')}</span>${trOf(x)?`<span>${trOf(x)}🏆</span>`:''}</span>`}${on?`<span class="ck">${IC.check}</span>`:''}</button>`; }).join('')}</div></section>`; };
   const np=nextProgress();
   const node=el(`<div class="screen sub locker">
     <header class="topbar"><button class="iconbtn" id="back" aria-label="חזרה">${IC.back}</button><h2>חדר ההלבשה</h2>${counters()}</header>
@@ -2362,7 +2338,7 @@ function Parent(sec){
       <p>${S.persistent?'ההתקדמות נשמרת בדפדפן הזה.':'⚠️ הדפדפן הזה לא שומר נתונים (מצב פרטי או דפדפן פנימי של אפליקציה). כדאי לפתוח בספארי.'}</p>
       <div class="btnrow"><button class="btn ghost small" id="bExp">ייצוא גיבוי</button><button class="btn ghost small" id="bImp">ייבוא גיבוי</button><button class="btn danger small" id="bReset">איפוס התקדמות</button></div>
     </div>
-    <p class="ver">${APP_NAME} · גרסה 2026-12-21 08:15</p>
+    <p class="ver">${APP_NAME} · גרסה 2026-12-21 09:22</p>
   </div>`);
   mount(node,'parent');
   if(sec) setTimeout(()=>{ const n=$('#'+sec); if(n) n.scrollIntoView({block:'start'}); },50);
