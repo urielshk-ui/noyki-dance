@@ -532,6 +532,63 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   .cta::after{display:none}
 }
 
+/* ---------- the test (Unit 2): banner, test screen, skill questions ---------- */
+.exam-banner{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;text-align:right;border:1px solid rgba(255,196,90,.55);background:linear-gradient(135deg,rgba(255,111,181,.22),rgba(255,180,74,.18))}
+.exam-banner:active{transform:scale(.97)}
+.eb-n{flex:none;width:58px;height:58px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff6fb5,#ffb44a);color:#2a1050;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.eb-n b{font-size:22px;line-height:1;font-weight:900}
+.eb-n small{font-size:11px;font-weight:800}
+.eb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.eb-t b{font-size:16px}
+.eb-t small{color:var(--muted);font-size:12.5px}
+.eb-t .bar{margin-top:4px}
+.eb-go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--glass2);flex:none}
+.eb-go .ic{width:16px;height:16px}
+.bar.gold i{background:linear-gradient(90deg,#ffd45c,#ff9f4a)}
+.exam-hero{display:flex;align-items:center;gap:14px;padding:14px;margin-top:6px}
+.eh-count{flex:none;width:92px;height:92px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff6fb5,#ffb44a);color:#2a1050;text-align:center}
+.eh-count b{font-size:34px;line-height:1;font-weight:900}
+.eh-count small{font-size:12px;font-weight:800;margin-top:3px}
+.eh-txt{flex:1;min-width:0}
+.eh-txt h3{font-size:17px;margin:0 0 2px}
+.eh-txt p{margin:0;color:var(--muted);font-size:13.5px}
+.eh-ready{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.eh-ready .bar{margin:0}
+.vocab-box{padding:12px 14px;margin-top:6px}
+.vb-top{font-size:14px}
+.vocab-box .btnrow{margin-top:10px}
+.skill-card .gc-ic{font-size:16px}
+.skill-card .gc-txt small{direction:ltr;text-align:right}
+.skill-card .bar{margin-top:6px}
+.gc-pct{flex:none;font-weight:800;font-size:14px;color:var(--muted);min-width:40px;text-align:center}
+.wide-btn{width:100%;margin-top:10px}
+.exam-note{padding:12px 14px;margin-top:16px}
+.exam-note h3{font-size:15px;margin:0 0 4px}
+.exam-note p{margin:0;font-size:13.5px;line-height:1.55;color:#efe9ff}
+.ptag{flex:none;font-size:11px;color:var(--muted);font-weight:700}
+.wrow .pct{flex:none;font-weight:800;font-size:14px;color:var(--mint)}
+.cue{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:999px;font-weight:800;font-size:17px}
+.cue.yes{background:rgba(95,224,181,.2);border:1px solid rgba(95,224,181,.55)}
+.cue.no{background:rgba(255,120,140,.2);border:1px solid rgba(255,120,140,.55)}
+.answerline{margin-top:6px;font-size:18px;font-weight:600;color:var(--mint);direction:ltr}
+.answerline::before{content:"— "}
+.passage.read{max-height:36vh;overflow-y:auto;background:rgba(10,4,30,.28);border-radius:16px;padding:10px 12px;-webkit-overflow-scrolling:touch}
+.passage.read h4{display:flex;align-items:center;justify-content:center;gap:8px}
+.passage.read h4 .spk{width:32px;height:32px}
+.passage.read h4 .spk .ic{width:16px;height:16px}
+.passage.read p{font-size:15.5px;line-height:1.6}
+.rq{direction:ltr;text-align:center;font-size:18px;font-weight:800;margin-top:10px;line-height:1.4}
+.trbtn{margin:8px auto 0;font-size:13px;padding:5px 12px}
+#trHe{margin-top:6px;font-size:14px;line-height:1.55;text-align:right}
+.scene{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
+.sc-pic{font-size:64px;line-height:1.1;letter-spacing:4px}
+.sc-name{font-size:17px;font-weight:800;padding:2px 12px;border-radius:999px;background:rgba(255,255,255,.12)}
+.fb-rule{margin-top:8px;font-size:14px;line-height:1.55;color:#efe9ff;background:rgba(255,255,255,.07);border-radius:14px;padding:8px 10px;text-align:right}
+.fb-rule div+div{margin-top:3px}
+.fb-rule bdi{font-weight:700;color:#fff}
+.exam .filters{flex-wrap:wrap;overflow:visible}
+.exam-note ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.6;color:#efe9ff}
+
 </style>
 </head>
 <body>
@@ -675,6 +732,652 @@ const NEAR_HE={
   'We have too much homework today.':['אין לנו שיעורי בית היום.','יש לנו קצת שיעורי בית היום.'],
 };
 
+/* ================= UNIT 2 "COOL JOBS": the January 2027 test =================
+   Word lists of the Student's Book, Unit 2, Parts 1-5 (Part 3 = Word Power 1 and 2, in words.js).
+   Example sentences are written for the game (the book's own texts are not copied: the site is public).
+   List fields: unit, part (book part), exam (test id, see EXAM in exam_data.js). Source: docs/UNIT2_MATERIAL.md */
+LISTS_BUILTIN.forEach(l=>{ if(l.id==='wp1'||l.id==='wp2') Object.assign(l,{unit:2,part:'3',exam:'u2'}); });
+LISTS_BUILTIN.push(
+  {id:'u2p1',name:'Unit 2 · Part 1 · Kids at Work',src:'ספר הלימוד, Unit 2 עמ׳ 54',unit:2,part:'1',exam:'u2'},
+  {id:'u2p2',name:'Unit 2 · Part 2 · A Model Builder',src:'ספר הלימוד, Unit 2 עמ׳ 62',unit:2,part:'2',exam:'u2'},
+  {id:'u2p4',name:'Unit 2 · Part 4 · Heroes',src:'ספר הלימוד, Unit 2 עמ׳ 76',unit:2,part:'4',exam:'u2'},
+  {id:'u2p5a',name:'Unit 2 · Part 5 · New Words 1',src:'ספר הלימוד, Unit 2 עמ׳ 82',unit:2,part:'5',exam:'u2'},
+  {id:'u2p5b',name:'Unit 2 · Part 5 · New Words 2',src:'ספר הלימוד, Unit 2 (חוברת עמ׳ 80)',unit:2,part:'5',exam:'u2'},
+);
+WORDS_BUILTIN.push(
+  // ---- Part 1: Kids at Work ----
+  {en:'all sorts of',he:'כל מיני',heAlt:[],pos:'phrase',cat:'jobs',list:'u2p1',
+   ex:[['I like all sorts of music.','אני אוהבת כל מיני סוגים של מוזיקה.'],
+       ['There are all sorts of animals at the zoo.','יש כל מיני חיות בגן החיות.'],
+       ['Megan plans all sorts of games for the party.','מייגן מתכננת כל מיני משחקים למסיבה.']]},
+  {en:'grow up',pd:['down','out','in'],he:'לגדול',heAlt:['להתבגר'],pos:'phrasal',cat:'jobs',list:'u2p1',
+   ex:[['What do you want to be when you grow up?','מה את רוצה להיות כשתגדלי?'],
+       ['I want to be a vet when I grow up.','אני רוצה להיות וטרינרית כשאגדל.'],
+       ['My little brother wants to grow up fast.','אחי הקטן רוצה לגדול מהר.']]},
+  {en:'most',he:'רוב',heAlt:['רוב ה־'],pos:'other',cat:'jobs',list:'u2p1',sim:['too much'],
+   ex:[['Most kids like pizza.','רוב הילדים אוהבים פיצה.'],
+       ['Most of my friends go to dance classes.','רוב החברות שלי הולכות לחוגי ריקוד.'],
+       ['I do most of my homework after school.','אני עושה את רוב שיעורי הבית אחרי בית הספר.']]},
+  {en:'reading',he:'קריאה',heAlt:[],pos:'noun',cat:'jobs',list:'u2p1',note:'(n)',
+   ex:[['Reading is my favorite hobby.','קריאה היא התחביב האהוב עליי.'],
+       ['Matt likes reading in bed.','מאט אוהב לקרוא במיטה.'],
+       ['Grandma loves reading and music.','סבתא אוהבת קריאה ומוזיקה.']]},
+  {en:'walk',he:'הליכה',heAlt:['טיול רגלי','טיול'],pos:'noun',cat:'jobs',list:'u2p1',note:'(n)',
+   ex:[["Let's go for a walk in the park.",'בואי נצא להליכה בפארק.'],
+       ['I take my dog for a walk every morning.','אני לוקחת את הכלב שלי לטיול כל בוקר.'],
+       ['Dad and I like a long walk on Saturday.','אבא ואני אוהבים הליכה ארוכה בשבת.']]},
+  {en:'alone',he:'לבד',heAlt:['לבדו','לבדה'],pos:'adverb',cat:'jobs',list:'u2p1',
+   ex:[['My grandma lives alone.','סבתא שלי גרה לבד.'],
+       ["I don't like to walk home alone.",'אני לא אוהבת ללכת הביתה לבד.'],
+       ['The cat is alone in the house all day.','החתול לבד בבית כל היום.']]},
+  {en:'job',he:'עבודה',heAlt:['תפקיד','משרה'],pos:'noun',cat:'jobs',list:'u2p1',sim:['worker'],
+   ex:[['My mom has a new job.','לאמא שלי יש עבודה חדשה.'],
+       ['Do you want this job? Call me!','את רוצה את העבודה הזאת? תתקשרי אליי!'],
+       ["A vet's job is to help animals.",'העבודה של וטרינר היא לעזור לחיות.']]},
+  {en:'online',he:'ברשת',heAlt:['באינטרנט','מקוון'],pos:'adverb',cat:'jobs',list:'u2p1',
+   ex:[['Dana likes to play online games.','דנה אוהבת לשחק במשחקים ברשת.'],
+       ['You can buy your ticket online.','את יכולה לקנות את הכרטיס שלך באינטרנט.'],
+       ['My grandpa reads the news online.','סבא שלי קורא את החדשות באינטרנט.']]},
+  {en:'remind',he:'להזכיר',heAlt:[],pos:'verb',cat:'jobs',list:'u2p1',
+   ex:[['Remind me to buy milk.','תזכירי לי לקנות חלב.'],
+       ['Can you remind me about the test?','את יכולה להזכיר לי על המבחן?'],
+       ['Mom always reminds me to wash my hands.','אמא תמיד מזכירה לי לשטוף ידיים.']]},
+  {en:'while',he:'בזמן ש־',heAlt:['כש־','תוך כדי'],pos:'conjunction',cat:'jobs',list:'u2p1',sim:['during'],
+   ex:[['I listen to music while I clean my room.','אני מקשיבה למוזיקה בזמן שאני מסדרת את החדר.'],
+       ['Please get the balloons ready while I make the food.','בבקשה תכיני את הבלונים בזמן שאני מכינה את האוכל.'],
+       ['Dad sings while he cooks.','אבא שר בזמן שהוא מבשל.']]},
+  {en:'except for',he:'חוץ מ־',heAlt:['מלבד'],pos:'phrase',cat:'jobs',list:'u2p1',
+   ex:[['All the kids went to the party except for Bill.','כל הילדים הלכו למסיבה חוץ מביל.'],
+       ['I finished all my homework except for math.','סיימתי את כל שיעורי הבית חוץ מחשבון.'],
+       ['You can call me every day except for Friday.','את יכולה להתקשר אליי כל יום חוץ מיום שישי.']]},
+  {en:'join',he:'להצטרף',heAlt:[],pos:'verb',cat:'jobs',list:'u2p1',
+   ex:[['Alex wants to join the football team.','אלכס רוצה להצטרף לקבוצת הכדורגל.'],
+       ['Do you want to join us?','את רוצה להצטרף אלינו?'],
+       ['Noa joins a new dance class every year.','נועה מצטרפת לחוג ריקוד חדש כל שנה.']]},
+  {en:'pick up',pd:['down','in','over'],he:'להרים',heAlt:['לאסוף'],pos:'phrasal',cat:'jobs',list:'u2p1',sim:['put down'],
+   ex:[['Please pick up the pencil from the floor.','בבקשה הרימי את העיפרון מהרצפה.'],
+       ['Can you pick up your toys?','את יכולה להרים את הצעצועים שלך?'],
+       ['Please pick the paper up.','בבקשה הרימי את הנייר.']]},
+  {en:'soap',he:'סבון',heAlt:[],pos:'noun',cat:'jobs',list:'u2p1',
+   ex:[['I always wash my hands with soap.','אני תמיד שוטפת ידיים עם סבון.'],
+       ['Wash the car with soap and water.','תשטפי את המכונית במים וסבון.'],
+       ['This soap smells like flowers.','הסבון הזה מריח כמו פרחים.']]},
+
+  // ---- Part 2: A Model Builder ----
+  {en:'as … as',he:'כמו',heAlt:['באותה מידה כמו'],pos:'phrase',cat:'hobbies',list:'u2p2',note:'(as tall as)',
+   ex:[["I'm not as tall as my sister.",'אני לא גבוהה כמו אחותי.'],
+       ['This dog is as big as a horse!','הכלב הזה גדול כמו סוס!'],
+       ['My model is as tall as a giraffe.','הדגם שלי גבוה כמו ג׳ירפה.']]},
+  {en:'dream',he:'חלום',heAlt:[],pos:'noun',cat:'hobbies',list:'u2p2',
+   ex:[['My dream is to be a dancer.','החלום שלי הוא להיות רקדנית.'],
+       ["Albert's dream job is to build models.",'עבודת החלומות של אלברט היא לבנות דגמים.'],
+       ['I had a funny dream last night.','היה לי חלום מצחיק אתמול בלילה.']]},
+  {en:'during',he:'במשך',heAlt:['בזמן','במהלך'],pos:'preposition',cat:'hobbies',list:'u2p2',sim:['while'],
+   ex:[['Some nurses sleep during the day.','חלק מהאחיות ישנות במשך היום.'],
+       ["Don't talk during the test.",'אל תדברי במהלך המבחן.'],
+       ['We go to the beach during the summer.','אנחנו הולכים לים במשך הקיץ.']]},
+  {en:'each',he:'כל',heAlt:['כל אחד'],pos:'determiner',cat:'hobbies',list:'u2p2',
+   ex:[['Each person is different.','כל אדם הוא שונה.'],
+       ['Each kid gets a piece of cake.','כל ילד מקבל חתיכת עוגה.'],
+       ['The teacher talks to each student.','המורה מדברת עם כל תלמיד.']]},
+  {en:'helicopter',he:'מסוק',heAlt:[],pos:'noun',cat:'hobbies',list:'u2p2',
+   ex:[['A helicopter can fly over the city.','מסוק יכול לעוף מעל העיר.'],
+       ['The police helicopter is very loud.','המסוק של המשטרה רועש מאוד.'],
+       ['Do people use a helicopter to get to work?','אנשים משתמשים במסוק כדי להגיע לעבודה?']]},
+  {en:'huge',he:'ענק',heAlt:['ענקי','עצום'],pos:'adjective',cat:'hobbies',list:'u2p2',
+   ex:[["Look at that dog. It's huge!",'תראי את הכלב הזה. הוא ענק!'],
+       ['Elephants are huge animals.','פילים הם חיות ענקיות.'],
+       ['Albert builds a huge plane from small pieces.','אלברט בונה מטוס ענק מחלקים קטנים.']]},
+  {en:'imagine',he:'לדמיין',heAlt:[],pos:'verb',cat:'hobbies',list:'u2p2',
+   ex:[["I can't imagine life without music.",'אני לא יכולה לדמיין חיים בלי מוזיקה.'],
+       ['Close your eyes and imagine a big castle.','עצמי עיניים ודמייני טירה גדולה.'],
+       ['Lauren loves to imagine new clothes.','לורן אוהבת לדמיין בגדים חדשים.']]},
+  {en:'model',he:'דגם',heAlt:[],pos:'noun',cat:'hobbies',list:'u2p2',sim:['project'],
+   ex:[["There's a model of Jerusalem in the museum.",'יש דגם של ירושלים במוזיאון.'],
+       ['This model ship is very small.','דגם הספינה הזה קטן מאוד.'],
+       ['My brother builds models of airplanes.','אחי בונה דגמים של מטוסים.']]},
+  {en:'piece',he:'חתיכה',heAlt:['חלק'],pos:'noun',cat:'hobbies',list:'u2p2',
+   ex:[["There's a piece of cake on the table.",'יש חתיכת עוגה על השולחן.'],
+       ['Can I have a piece of chocolate?','אפשר לקבל חתיכת שוקולד?'],
+       ['This model has 300 pieces.','לדגם הזה יש 300 חלקים.']]},
+  {en:'police officer',he:'שוטר',heAlt:['שוטרת'],pos:'noun',cat:'hobbies',list:'u2p2',
+   ex:[['My aunt is a police officer.','דודה שלי שוטרת.'],
+       ['The police officer stops the cars.','השוטר עוצר את המכוניות.'],
+       ['Police officers help us stay safe.','שוטרים עוזרים לנו להישאר בטוחים.']]},
+  {en:'project',he:'פרויקט',heAlt:['מיזם'],pos:'noun',cat:'hobbies',list:'u2p2',sim:['model'],
+   ex:[['Ben is working on a big English project.','בן עובד על פרויקט גדול באנגלית.'],
+       ['Our class has a project about animals.','לכיתה שלנו יש פרויקט על חיות.'],
+       ['He starts projects to help people.','הוא מתחיל מיזמים כדי לעזור לאנשים.']]},
+  {en:'size',he:'גודל',heAlt:['מידה'],pos:'noun',cat:'hobbies',list:'u2p2',sim:['type'],
+   ex:[['Look at the size of that dog!','תראי את הגודל של הכלב הזה!'],
+       ['What size are your shoes?','מה המידה של הנעליים שלך?'],
+       ['The two boxes are the same size.','שתי הקופסאות באותו גודל.']]},
+  {en:'spare time',he:'זמן פנוי',heAlt:['פנאי'],pos:'noun',cat:'hobbies',list:'u2p2',sim:['moment'],
+   ex:[['What do you do in your spare time?','מה את עושה בזמן הפנוי שלך?'],
+       ['My dad reads books in his spare time.','אבא שלי קורא ספרים בזמן הפנוי שלו.'],
+       ["I don't have a lot of spare time.",'אין לי הרבה זמן פנוי.']]},
+  {en:'very much',he:'מאוד',heAlt:[],pos:'phrase',cat:'hobbies',list:'u2p2',
+   ex:[['I like bananas very much.','אני אוהבת בננות מאוד.'],
+       ['Thank you very much!','תודה רבה!'],
+       ['She loves her job very much.','היא אוהבת את העבודה שלה מאוד.']]},
+
+  // ---- Part 4: Heroes ----
+  {en:'badly',he:'קשה',heAlt:['רע','בצורה קשה'],pos:'adverb',cat:'heroes',list:'u2p4',
+   ex:[['This dog was hurt badly.','הכלב הזה נפגע קשה.'],
+       ["I do badly on tests when I don't study.",'אני מצליחה רע במבחנים כשאני לא לומדת.'],
+       ['He sings badly, but he loves to sing.','הוא שר רע, אבל הוא אוהב לשיר.']]},
+  {en:'close',he:'קרוב',heAlt:['קרובה'],pos:'adjective',cat:'heroes',list:'u2p4',note:'(adj)',
+   ex:[['My friend lives close to me.','החברה שלי גרה קרוב אליי.'],
+       ['The tree is close to the house.','העץ קרוב לבית.'],
+       ['Is the school close to your home?','בית הספר קרוב לבית שלך?']]},
+  {en:'danger',he:'סכנה',heAlt:[],pos:'noun',cat:'heroes',list:'u2p4',
+   ex:[["You aren't in danger in the pool now.",'את לא בסכנה בבריכה עכשיו.'],
+       ['Fire is a big danger.','אש היא סכנה גדולה.'],
+       ['The sign says: Danger! Do not swim here.','השלט אומר: סכנה! אסור לשחות כאן.']]},
+  {en:'die',he:'למות',heAlt:[],pos:'verb',cat:'heroes',list:'u2p4',
+   ex:[['Plants die without water.','צמחים מתים בלי מים.'],
+       ["The flowers die when it's very hot.",'הפרחים מתים כשחם מאוד.'],
+       ["Thanks to the doctors, the man didn't die.",'בזכות הרופאים, האיש לא מת.']]},
+  {en:'engine',he:'מנוע',heAlt:[],pos:'noun',cat:'heroes',list:'u2p4',
+   ex:[["The car's engine isn't working.",'המנוע של המכונית לא עובד.'],
+       ["There's a problem with the engine.",'יש בעיה במנוע.'],
+       ['A plane has big engines.','למטוס יש מנועים גדולים.']]},
+  {en:'had',he:'היה (ל־)',heAlt:['היה לי','היו'],pos:'past',cat:'heroes',list:'u2p4',note:'(have)',
+   ex:[['I had a great time at swim class.','היה לי כיף גדול בשיעור שחייה.'],
+       ['Yesterday I had a lot of homework.','אתמול היו לי הרבה שיעורי בית.'],
+       ['She had a dog when she was a child.','היה לה כלב כשהיא הייתה ילדה.']]},
+  {en:'let',he:'להרשות',heAlt:['לתת','להתיר'],pos:'verb',cat:'heroes',list:'u2p4',
+   ex:[['Mom, please let me go to the party!','אמא, בבקשה תרשי לי ללכת למסיבה!'],
+       ["The teacher doesn't let us eat in class.",'המורה לא מרשה לנו לאכול בכיתה.'],
+       ['My sister lets me wear her shirt.','אחותי מרשה לי ללבוש את החולצה שלה.']]},
+  {en:'life',he:'חיים',heAlt:[],pos:'noun',cat:'heroes',list:'u2p4',
+   ex:[['I can take him home and give him a good life.','אני יכולה לקחת אותו הביתה ולתת לו חיים טובים.'],
+       ["I can't imagine life without my dog.",'אני לא יכולה לדמיין חיים בלי הכלב שלי.'],
+       ['Her life is very busy.','החיים שלה עמוסים מאוד.']]},
+  {en:'once',he:'פעם',heAlt:['פעם אחת'],pos:'adverb',cat:'heroes',list:'u2p4',
+   ex:[['Once, my family traveled to America.','פעם, המשפחה שלי נסעה לאמריקה.'],
+       ['I go to the dentist once a year.','אני הולכת לרופא שיניים פעם בשנה.'],
+       ['Once there was a little girl who loved to dance.','פעם הייתה ילדה קטנה שאהבה לרקוד.']]},
+  {en:'person',he:'אדם',heAlt:['בן אדם'],pos:'noun',cat:'heroes',list:'u2p4',
+   ex:[['The first person I talk to every day is my mother.','האדם הראשון שאני מדברת איתו כל יום הוא אמא שלי.'],
+       ['He is a very kind person.','הוא אדם נחמד מאוד.'],
+       ['Each person is different.','כל אדם הוא שונה.']]},
+  {en:'possible',he:'אפשרי',heAlt:[],pos:'adjective',cat:'heroes',list:'u2p4',
+   ex:[['Anything is possible if you work hard.','הכול אפשרי אם עובדים קשה.'],
+       ['Is it possible to fly to the moon?','האם אפשר לטוס לירח?'],
+       ['She shows us that everything is possible.','היא מראה לנו שהכול אפשרי.']]},
+  {en:'speaker',he:'נואם',heAlt:['נואמת','דובר'],pos:'noun',cat:'heroes',list:'u2p4',
+   ex:[['Anne is an excellent speaker.','אן היא נואמת מצוינת.'],
+       ['Is the speaker in our class today?','הנואמת בכיתה שלנו היום?'],
+       ['She is a speaker at universities all over the world.','היא נואמת באוניברסיטאות בכל העולם.']]},
+  {en:'type',he:'סוג',heAlt:[],pos:'noun',cat:'heroes',list:'u2p4',sim:['size'],
+   ex:[['What type of music do you like?','איזה סוג מוזיקה את אוהבת?'],
+       ['My favorite type of book is a funny story.','סוג הספרים האהוב עליי הוא סיפור מצחיק.'],
+       ['There are three types of flowers in our garden.','יש שלושה סוגים של פרחים בגינה שלנו.']]},
+  {en:'university',he:'אוניברסיטה',heAlt:[],pos:'noun',cat:'heroes',list:'u2p4',
+   ex:[['Linda teaches at a university.','לינדה מלמדת באוניברסיטה.'],
+       ['My big sister studies at the university.','אחותי הגדולה לומדת באוניברסיטה.'],
+       ['There are many universities in Israel.','יש הרבה אוניברסיטאות בישראל.']]},
+  {en:'went',he:'הלך',heAlt:['הלכה','נסע'],pos:'past',cat:'heroes',list:'u2p4',note:'(go)',
+   ex:[['Yesterday, I went to the beach.','אתמול הלכתי לים.'],
+       ['We went to a movie last night.','הלכנו לסרט אתמול בערב.'],
+       ['She went to school by bus.','היא נסעה לבית הספר באוטובוס.']]},
+
+  // ---- Part 5: Story, New Words 1 ----
+  {en:'away',he:'למקום אחר',heAlt:['משם','רחוק'],pos:'adverb',cat:'story',list:'u2p5a',sim:['come back'],
+   ex:[['Ellen is going away for the weekend.','אלן נוסעת לסוף השבוע.'],
+       ["Please go away, I'm busy!",'בבקשה לכי, אני עסוקה!'],
+       ['The birds fly away in the winter.','הציפורים עפות למקום אחר בחורף.']]},
+  {en:'come back',pd:['off','on','under'],he:'לחזור',heAlt:[],pos:'phrasal',cat:'story',list:'u2p5a',sim:['away'],
+   ex:[['Please come back after 16:00 to get your bike.','בבקשה תחזרי אחרי 16:00 לקחת את האופניים.'],
+       ['When do you come back from school?','מתי את חוזרת מבית הספר?'],
+       ['Ben is coming back from a trip.','בן חוזר מטיול.']]},
+  {en:'cook',he:'טבח',heAlt:['טבחית'],pos:'noun',cat:'story',list:'u2p5a',note:'(n)',sim:['worker'],
+   ex:[['James is a cook in a restaurant.','ג׳יימס טבח במסעדה.'],
+       ['My dad is a great cook.','אבא שלי טבח מעולה.'],
+       ['The cooks work in a big kitchen.','הטבחים עובדים במטבח גדול.']]},
+  {en:'country',he:'אזור כפרי',heAlt:['כפר'],pos:'noun',cat:'story',list:'u2p5a',avoid:['countryside'],
+   ex:[['The Harris family is in the country.','משפחת האריס נמצאת באזור הכפרי.'],
+       ['We have a small house in the country.','יש לנו בית קטן באזור כפרי.'],
+       ['I see cows and horses in the country.','אני רואה פרות וסוסים באזור הכפרי.']]},
+  {en:'either',he:'גם (בשלילה)',heAlt:['גם לא'],pos:'adverb',cat:'story',list:'u2p5a',
+   ex:[["I'm not short, but I'm not tall either.",'אני לא נמוכה, אבל אני גם לא גבוהה.'],
+       ["I don't like fish, and my brother doesn't either.",'אני לא אוהבת דגים, וגם אחי לא.'],
+       ["She can't swim, and I can't either.",'היא לא יודעת לשחות, וגם אני לא.']]},
+  {en:'feed',he:'להאכיל',heAlt:[],pos:'verb',cat:'story',list:'u2p5a',sim:['look after'],
+   ex:[["Don't feed the animals at the zoo!",'אל תאכילי את החיות בגן החיות!'],
+       ['I feed my cat every morning.','אני מאכילה את החתול שלי כל בוקר.'],
+       ['Kelly feeds her little brother.','קלי מאכילה את אחיה הקטן.']]},
+  {en:'field',he:'שדה',heAlt:['מגרש'],pos:'noun',cat:'story',list:'u2p5a',
+   ex:[['We play football on the field behind my house.','אנחנו משחקים כדורגל במגרש מאחורי הבית שלי.'],
+       ['There are cows in the field.','יש פרות בשדה.'],
+       ['The farmer works in the field all day.','החקלאי עובד בשדה כל היום.']]},
+  {en:'hate',he:'לשנוא',heAlt:[],pos:'verb',cat:'story',list:'u2p5a',
+   ex:[['I hate tomatoes!','אני שונאת עגבניות!'],
+       ['Do you hate the cold?','את שונאת את הקור?'],
+       ['My cat hates water.','החתול שלי שונא מים.']]},
+  {en:'look after',he:'לטפל ב־',heAlt:['לשמור על'],pos:'phrasal',cat:'story',list:'u2p5a',sim:['feed'],
+   ex:[['Can you look after my dog this weekend?','את יכולה לטפל בכלב שלי בסוף השבוע?'],
+       ['Nurses look after sick people.','אחיות מטפלות באנשים חולים.'],
+       ['Kelly is looking after her little brother.','קלי שומרת על אחיה הקטן.']]},
+  {en:'middle',he:'אמצע',heAlt:[],pos:'noun',cat:'story',list:'u2p5a',
+   ex:[["There's a bird in the middle of the garden.",'יש ציפור באמצע הגינה.'],
+       ['The table is in the middle of the room.','השולחן באמצע החדר.'],
+       ['I sit in the middle of the bus.','אני יושבת באמצע האוטובוס.']]},
+  {en:'moment',he:'רגע',heAlt:[],pos:'noun',cat:'story',list:'u2p5a',sim:['spare time'],
+   ex:[['I loved my dog from the moment I saw her.','אהבתי את הכלבה שלי מהרגע שראיתי אותה.'],
+       ['Wait a moment, please.','חכי רגע, בבקשה.'],
+       ['This is a happy moment for our family.','זה רגע שמח למשפחה שלנו.']]},
+  {en:'Mr.',he:'מר',heAlt:[],pos:'title',cat:'story',list:'u2p5a',sim:['Mrs.'],
+   ex:[['Mr. Brown is a police officer.','מר בראון הוא שוטר.'],
+       ['Mr. Cohen teaches math.','מר כהן מלמד חשבון.'],
+       ['Good morning, Mr. Levi!','בוקר טוב, מר לוי!']]},
+  {en:'Mrs.',he:'גברת',heAlt:[],pos:'title',cat:'story',list:'u2p5a',sim:['Mr.'],
+   ex:[['Mrs. Jones is my neighbor.','גברת ג׳ונס היא השכנה שלי.'],
+       ['Mrs. Smith lives close to the sea.','גברת סמית גרה קרוב לים.'],
+       ['Mrs. Levi bakes the best cakes.','גברת לוי אופה את העוגות הכי טובות.']]},
+  {en:'pack',he:'לארוז',heAlt:[],pos:'verb',cat:'story',list:'u2p5a',
+   ex:[["Don't forget to pack your toothbrush.",'אל תשכחי לארוז את מברשת השיניים.'],
+       ['I pack my school bag every evening.','אני אורזת את התיק שלי כל ערב.'],
+       ['Ben is packing for a trip.','בן אורז לטיול.']]},
+  {en:'worker',he:'עובד',heAlt:['פועל','עובדת'],pos:'noun',cat:'story',list:'u2p5a',sim:['cook','job'],
+   ex:[['My uncle is a good worker.','דוד שלי עובד טוב.'],
+       ['Every worker gets a break at noon.','כל עובד מקבל הפסקה בצהריים.'],
+       ['The workers build a new school.','הפועלים בונים בית ספר חדש.']]},
+
+  // ---- Part 5: Story, New Words 2 ----
+  {en:'along',he:'לאורך',heAlt:[],pos:'preposition',cat:'story',list:'u2p5b',sim:['through','till'],
+   ex:[['I walk along the street to get home.','אני הולכת לאורך הרחוב כדי להגיע הביתה.'],
+       ['We ride our bikes along the beach.','אנחנו רוכבים על האופניים לאורך החוף.'],
+       ['There are trees along the river.','יש עצים לאורך הנהר.']]},
+  {en:'countryside',he:'אזור כפרי',heAlt:['כפר'],pos:'noun',cat:'story',list:'u2p5b',avoid:['country'],
+   ex:[["There aren't a lot of buildings in the countryside.",'אין הרבה בניינים באזור הכפרי.'],
+       ['Living in the countryside is very quiet.','לגור באזור הכפרי זה שקט מאוד.'],
+       ['We go to the countryside on vacation.','אנחנו נוסעים לאזור הכפרי בחופשה.']]},
+  {en:'decision',he:'החלטה',heAlt:[],pos:'noun',cat:'story',list:'u2p5b',
+   ex:[['Can you help me make a decision?','את יכולה לעזור לי לקבל החלטה?'],
+       ["It's a hard decision.",'זו החלטה קשה.'],
+       ["I don't like to make big decisions.",'אני לא אוהבת לקבל החלטות גדולות.']]},
+  {en:'explain',he:'להסביר',heAlt:[],pos:'verb',cat:'story',list:'u2p5b',
+   ex:[['Please explain why you are late.','בבקשה תסבירי למה איחרת.'],
+       ['Can you explain the game to me?','את יכולה להסביר לי את המשחק?'],
+       ['The teacher explains the new words.','המורה מסבירה את המילים החדשות.']]},
+  {en:'extra',he:'נוסף',heAlt:['עוד'],pos:'adjective',cat:'story',list:'u2p5b',
+   ex:[['I always bring extra pencils to school.','אני תמיד מביאה עפרונות נוספים לבית הספר.'],
+       ["There's an extra bed in my room.",'יש מיטה נוספת בחדר שלי.'],
+       ['Do you have an extra ticket?','יש לך כרטיס נוסף?']]},
+  {en:'happy to',he:'שמח ל־',heAlt:['שמחה ל־','בשמחה'],pos:'phrase',cat:'story',list:'u2p5b',note:'(do something)',
+   ex:[["Yes, I'm happy to teach you.",'כן, אני שמחה ללמד אותך.'],
+       ['We are happy to help you.','אנחנו שמחים לעזור לך.'],
+       ['My grandpa is always happy to see me.','סבא שלי תמיד שמח לראות אותי.']]},
+  {en:'no one',he:'אף אחד',heAlt:[],pos:'pronoun',cat:'story',list:'u2p5b',sim:['none'],
+   ex:[['No one in my class rides a horse to school.','אף אחד בכיתה שלי לא רוכב על סוס לבית הספר.'],
+       ["There's no one at home.",'אין אף אחד בבית.'],
+       ['No one wants to leave the party.','אף אחד לא רוצה לעזוב את המסיבה.']]},
+  {en:'no problem',he:'אין בעיה',heAlt:[],pos:'phrase',cat:'story',list:'u2p5b',
+   ex:[["No problem. Let's get your book.",'אין בעיה. בואי נביא את הספר שלך.'],
+       ['Can you help me? Sure, no problem!','את יכולה לעזור לי? בטח, אין בעיה!'],
+       ["It's no problem for me to wait.",'אין לי בעיה לחכות.']]},
+  {en:'pay',he:'לשלם',heAlt:[],pos:'verb',cat:'story',list:'u2p5b',
+   ex:[['People pay for things they get from a store.','אנשים משלמים על דברים שהם לוקחים מחנות.'],
+       ['Do I pay now or later?','אני משלמת עכשיו או אחר כך?'],
+       ['Dad pays for the pizza.','אבא משלם על הפיצה.']]},
+  {en:'pleasant',he:'נעים',heAlt:['נעימה'],pos:'adjective',cat:'story',list:'u2p5b',
+   ex:[['Mrs. Davis is a pleasant person.','גברת דייוויס היא אדם נעים.'],
+       ['The weather is very pleasant today.','מזג האוויר נעים מאוד היום.'],
+       ['We had a pleasant day at the beach.','היה לנו יום נעים בים.']]},
+  {en:'surprised',he:'מופתע',heAlt:['מופתעת'],pos:'adjective',cat:'story',list:'u2p5b',
+   ex:[["Are you surprised? It's a party for you!",'את מופתעת? זו מסיבה בשבילך!'],
+       ["I'm surprised that you know my name.",'אני מופתעת שאת יודעת איך קוראים לי.'],
+       ['Mom was surprised to see the clean room.','אמא הופתעה לראות את החדר הנקי.']]},
+  {en:'through',he:'דרך',heAlt:[],pos:'preposition',cat:'story',list:'u2p5b',sim:['along'],
+   ex:[['People usually come in through the door.','אנשים בדרך כלל נכנסים דרך הדלת.'],
+       ['The cat jumps in through the window.','החתול קופץ פנימה דרך החלון.'],
+       ['We walk through the park to school.','אנחנו הולכים דרך הפארק לבית הספר.']]},
+  {en:'till',he:'עד',heAlt:['עד ש־'],pos:'preposition',cat:'story',list:'u2p5b',sim:['along'],
+   ex:[['Dina plays basketball from 16:00 till 18:00.','דינה משחקת כדורסל מ־16:00 עד 18:00.'],
+       ['Wait here till I come back.','חכי כאן עד שאחזור.'],
+       ['The store is open till nine.','החנות פתוחה עד תשע.']]},
+);
+
+// near-miss Hebrew translations (D2) for the Unit 2 example sentences
+Object.assign(NEAR_HE,{
+  'I like all sorts of music.':['אני אוהבת רק סוג אחד של מוזיקה.','אני שומעת כל מיני סוגים של מוזיקה.'],
+  'There are all sorts of animals at the zoo.':['יש רק חיות קטנות בגן החיות.','יש כל מיני חיות בחווה.'],
+  'What do you want to be when you grow up?':['מה את רוצה לעשות כשתחזרי?','מה את רוצה לקנות כשתגדלי?'],
+  'I want to be a vet when I grow up.':['אני רוצה להיות מורה כשאגדל.','הייתי וטרינרית כשגדלתי.'],
+  'Most kids like pizza.':['כל הילדים אוהבים פיצה.','רוב הילדים לא אוהבים פיצה.'],
+  'Most of my friends go to dance classes.':['כמה מהחברות שלי הולכות לחוגי ריקוד.','רוב החברות שלי הולכות לחוגי שחייה.'],
+  'Reading is my favorite hobby.':['כתיבה היא התחביב האהוב עליי.','קריאה היא השיעור האהוב עליי.'],
+  'Matt likes reading in bed.':['מאט אוהב לישון במיטה.','מאט לא אוהב לקרוא במיטה.'],
+  "Let's go for a walk in the park.":['בואי נלך לשחק בפארק.','בואי נצא להליכה בים.'],
+  'I take my dog for a walk every morning.':['אני לוקחת את הכלב שלי לטיול כל ערב.','אני מאכילה את הכלב שלי כל בוקר.'],
+  'My grandma lives alone.':['סבתא שלי גרה איתנו.','סבתא שלי גרה רחוק.'],
+  "I don't like to walk home alone.":['אני אוהבת ללכת הביתה לבד.','אני לא אוהבת ללכת לבית הספר לבד.'],
+  'My mom has a new job.':['לאמא שלי יש מכונית חדשה.','לאמא שלי אין עבודה חדשה.'],
+  "A vet's job is to help animals.":['העבודה של רופא היא לעזור לאנשים.','החלום של וטרינר הוא לעזור לחיות.'],
+  'Dana likes to play online games.':['דנה אוהבת לשחק במשחקי קופסה.','דנה אוהבת לקנות משחקים ברשת.'],
+  'You can buy your ticket online.':['את יכולה לקנות את הכרטיס שלך בתחנה.','את יכולה למכור את הכרטיס שלך באינטרנט.'],
+  'Remind me to buy milk.':['תזכירי לי לשתות חלב.','תסבירי לי לקנות חלב.'],
+  'Can you remind me about the test?':['את יכולה להסביר לי על המבחן?','את יכולה להזכיר לי על המסיבה?'],
+  'I listen to music while I clean my room.':['אני מקשיבה למוזיקה אחרי שאני מסדרת את החדר.','אני שרה בזמן שאני מסדרת את החדר.'],
+  'Dad sings while he cooks.':['אבא שר אחרי שהוא מבשל.','אבא רוקד בזמן שהוא מבשל.'],
+  'All the kids went to the party except for Bill.':['כל הילדים הלכו למסיבה, גם ביל.','רק ביל הלך למסיבה.'],
+  'I finished all my homework except for math.':['סיימתי רק את שיעורי הבית בחשבון.','לא סיימתי את שיעורי הבית בכלל.'],
+  'Alex wants to join the football team.':['אלכס רוצה לעזוב את קבוצת הכדורגל.','אלכס רוצה להצטרף לקבוצת הכדורסל.'],
+  'Do you want to join us?':['את רוצה לעזור לנו?','אנחנו רוצים להצטרף אלייך?'],
+  'Please pick up the pencil from the floor.':['בבקשה הניחי את העיפרון על הרצפה.','בבקשה הרימי את העיפרון מהשולחן.'],
+  'Can you pick up your toys?':['את יכולה להניח את הצעצועים שלך?','את יכולה לקנות את הצעצועים שלך?'],
+  'I always wash my hands with soap.':['אני תמיד שוטפת ידיים במים חמים.','אני אף פעם לא שוטפת ידיים עם סבון.'],
+  'This soap smells like flowers.':['הסבון הזה נראה כמו פרח.','הבושם הזה מריח כמו פרחים.'],
+  "I'm not as tall as my sister.":['אני גבוהה יותר מאחותי.','אני לא נמוכה כמו אחותי.'],
+  'This dog is as big as a horse!':['הכלב הזה קטן כמו חתול!','הכלב הזה גדול יותר מסוס!'],
+  'My dream is to be a dancer.':['החלום שלי הוא להיות זמרת.','העבודה שלי היא להיות רקדנית.'],
+  "Albert's dream job is to build models.":['העבודה של אלברט היא למכור דגמים.','התחביב של אלברט הוא לבנות דגמים.'],
+  'Some nurses sleep during the day.':['כל האחיות ישנות בלילה.','חלק מהאחיות עובדות במשך היום.'],
+  "Don't talk during the test.":['אל תדברי אחרי המבחן.','אל תכתבי במהלך המבחן.'],
+  'Each person is different.':['כל האנשים אותו דבר.','כל ילד הוא שונה.'],
+  'Each kid gets a piece of cake.':['כל ילד מקבל עוגה שלמה.','רק ילד אחד מקבל חתיכת עוגה.'],
+  'A helicopter can fly over the city.':['מטוס יכול לעוף מעל העיר.','מסוק לא יכול לעוף מעל העיר.'],
+  'The police helicopter is very loud.':['המסוק של המשטרה שקט מאוד.','המכונית של המשטרה רועשת מאוד.'],
+  "Look at that dog. It's huge!":['תראי את הכלב הזה. הוא קטנטן!','תראי את החתול הזה. הוא ענק!'],
+  'Elephants are huge animals.':['עכברים הם חיות ענקיות.','פילים הם חיות קטנות.'],
+  "I can't imagine life without music.":['אני לא יכולה לשמוע מוזיקה כל היום.','אני יכולה לדמיין חיים בלי מוזיקה.'],
+  'Close your eyes and imagine a big castle.':['פתחי עיניים ותראי טירה גדולה.','עצמי עיניים ודמייני בית קטן.'],
+  "There's a model of Jerusalem in the museum.":['יש תמונה של ירושלים במוזיאון.','יש דגם של תל אביב במוזיאון.'],
+  'This model ship is very small.':['הספינה האמיתית הזאת קטנה מאוד.','דגם הספינה הזה גדול מאוד.'],
+  "There's a piece of cake on the table.":['יש עוגה שלמה על השולחן.','יש חתיכת עוגה מתחת לשולחן.'],
+  'Can I have a piece of chocolate?':['אפשר לקבל הרבה שוקולד?','אפשר לקבל חתיכת עוגה?'],
+  'My aunt is a police officer.':['דודה שלי רופאה.','דודה שלי עובדת עם שוטרים.'],
+  'The police officer stops the cars.':['השוטר עוצר את האוטובוסים.','השוטר נוהג במכונית.'],
+  'Ben is working on a big English project.':['בן עובד על פרויקט קטן באנגלית.','בן עובד על פרויקט גדול במדעים.'],
+  'Our class has a project about animals.':['לכיתה שלנו יש טיול לגן החיות.','לכיתה שלנו יש פרויקט על צמחים.'],
+  'Look at the size of that dog!':['תראי את הצבע של הכלב הזה!','תראי את הגודל של החתול הזה!'],
+  'What size are your shoes?':['מה הצבע של הנעליים שלך?','מה המידה של החולצה שלך?'],
+  'What do you do in your spare time?':['מה את עושה בבית הספר?','מתי יש לך זמן פנוי?'],
+  'My dad reads books in his spare time.':['אבא שלי כותב ספרים בזמן הפנוי שלו.','אבא שלי קורא ספרים בעבודה.'],
+  'I like bananas very much.':['אני לא אוהבת בננות בכלל.','אני אוהבת קצת בננות.'],
+  'She loves her job very much.':['היא לא אוהבת את העבודה שלה.','היא אוהבת את הבית שלה מאוד.'],
+  'This dog was hurt badly.':['הכלב הזה נפגע קצת.','הכלב הזה התנהג רע.'],
+  "I do badly on tests when I don't study.":['אני מצליחה טוב במבחנים כשאני לא לומדת.','אני מצליחה רע במבחנים כשאני לומדת.'],
+  'My friend lives close to me.':['החברה שלי גרה רחוק ממני.','החברה שלי גרה איתי.'],
+  'The tree is close to the house.':['העץ רחוק מהבית.','העץ בתוך הבית.'],
+  'Fire is a big danger.':['אש היא בעיה קטנה.','מים הם סכנה גדולה.'],
+  "You aren't in danger in the pool now.":['את בסכנה בבריכה עכשיו.','את לא בסכנה בים עכשיו.'],
+  'Plants die without water.':['צמחים גדלים בלי מים.','חיות מתות בלי מים.'],
+  "The flowers die when it's very hot.":['הפרחים גדלים כשחם מאוד.','הפרחים מתים כשקר מאוד.'],
+  "The car's engine isn't working.":['המנוע של המכונית עובד.','הגלגל של המכונית לא עובד.'],
+  "There's a problem with the engine.":['אין בעיה במנוע.','יש בעיה בדלת.'],
+  'I had a great time at swim class.':['יש לי כיף גדול בשיעור שחייה.','היה לי משעמם בשיעור שחייה.'],
+  'Yesterday I had a lot of homework.':['היום יש לי הרבה שיעורי בית.','אתמול היו לי מעט שיעורי בית.'],
+  'Mom, please let me go to the party!':['אמא, בבקשה תבואי איתי למסיבה!','אמא, בבקשה אל תרשי לי ללכת למסיבה!'],
+  "The teacher doesn't let us eat in class.":['המורה מרשה לנו לאכול בכיתה.','המורה לא מרשה לנו לדבר בכיתה.'],
+  'I can take him home and give him a good life.':['אני יכולה לקחת אותו הביתה ולתת לו אוכל טוב.','אני לא יכולה לקחת אותו הביתה.'],
+  "I can't imagine life without my dog.":['אני לא יכולה לדמיין חיים עם כלב.','אני יכולה לדמיין חיים בלי הכלב שלי.'],
+  'Once, my family traveled to America.':['כל שנה, המשפחה שלי נוסעת לאמריקה.','פעם, המשפחה שלי נסעה לאנגליה.'],
+  'I go to the dentist once a year.':['אני הולכת לרופא שיניים פעמיים בשנה.','אני הולכת לרופא שיניים פעם בחודש.'],
+  'The first person I talk to every day is my mother.':['האדם האחרון שאני מדברת איתו כל יום הוא אמא שלי.','האדם הראשון שאני מדברת איתו כל יום הוא אבא שלי.'],
+  'He is a very kind person.':['הוא ילד נחמד מאוד.','הוא אדם לא נחמד.'],
+  'Anything is possible if you work hard.':['שום דבר לא אפשרי אם עובדים קשה.','הכול אפשרי אם משחקים הרבה.'],
+  'Is it possible to fly to the moon?':['האם אפשר לנסוע לירח?','האם אסור לטוס לירח?'],
+  'Anne is an excellent speaker.':['אן היא זמרת מצוינת.','אן היא נואמת לא טובה.'],
+  'Is the speaker in our class today?':['המורה בכיתה שלנו היום?','הנואמת הייתה בכיתה שלנו אתמול?'],
+  'What type of music do you like?':['איזה סוג ספרים את אוהבת?','איזו מוזיקה את לא אוהבת?'],
+  'My favorite type of book is a funny story.':['סוג הספרים האהוב עליי הוא סיפור עצוב.','הסרט האהוב עליי הוא סיפור מצחיק.'],
+  'Linda teaches at a university.':['לינדה לומדת באוניברסיטה.','לינדה מלמדת בבית ספר.'],
+  'My big sister studies at the university.':['אחותי הקטנה לומדת באוניברסיטה.','אחותי הגדולה מלמדת באוניברסיטה.'],
+  'Yesterday, I went to the beach.':['היום אני הולכת לים.','אתמול הלכתי לפארק.'],
+  'We went to a movie last night.':['אנחנו הולכים לסרט הערב.','הלכנו להצגה אתמול בערב.'],
+  'Ellen is going away for the weekend.':['אלן חוזרת בסוף השבוע.','אלן נשארת בבית בסוף השבוע.'],
+  'The birds fly away in the winter.':['הציפורים חוזרות בחורף.','הציפורים עפות למקום אחר בקיץ.'],
+  'Please come back after 16:00 to get your bike.':['בבקשה צאי אחרי 16:00 עם האופניים.','בבקשה תחזרי לפני 16:00 לקחת את האופניים.'],
+  'When do you come back from school?':['מתי את הולכת לבית הספר?','למה את חוזרת מבית הספר?'],
+  'James is a cook in a restaurant.':['ג׳יימס מלצר במסעדה.','ג׳יימס טבח בבית ספר.'],
+  'My dad is a great cook.':['אבא שלי אוהב לאכול.','אבא שלי טבח גרוע.'],
+  'We have a small house in the country.':['יש לנו בית גדול באזור כפרי.','יש לנו בית קטן בעיר.'],
+  'I see cows and horses in the country.':['אני רואה פרות וסוסים בגן החיות.','אני רואה פרות ותרנגולות באזור הכפרי.'],
+  "I'm not short, but I'm not tall either.":['אני לא נמוכה, אני גבוהה מאוד.','אני נמוכה, אבל אני לא גבוהה.'],
+  "I don't like fish, and my brother doesn't either.":['אני לא אוהבת דגים, אבל אחי כן.','אני אוהבת דגים, וגם אחי.'],
+  "Don't feed the animals at the zoo!":['אל תצלמי את החיות בגן החיות!','תאכילי את החיות בגן החיות!'],
+  'I feed my cat every morning.':['אני מאכילה את הכלב שלי כל בוקר.','אני מאכילה את החתול שלי כל ערב.'],
+  'We play football on the field behind my house.':['אנחנו משחקים כדורגל בגינה מאחורי הבית שלי.','אנחנו משחקים כדורסל במגרש מול הבית שלי.'],
+  'There are cows in the field.':['יש פרות ברפת.','יש סוסים בשדה.'],
+  'I hate tomatoes!':['אני אוהבת עגבניות!','אני שונאת מלפפונים!'],
+  'Do you hate the cold?':['את אוהבת את הקור?','את שונאת את החום?'],
+  'Can you look after my dog this weekend?':['את יכולה להאכיל את הכלב שלי היום?','את יכולה לחפש את הכלב שלי בסוף השבוע?'],
+  'Nurses look after sick people.':['רופאים מטפלים באנשים חולים.','אחיות מבקרות אנשים חולים.'],
+  "There's a bird in the middle of the garden.":['יש ציפור בקצה הגינה.','יש חתול באמצע הגינה.'],
+  'The table is in the middle of the room.':['השולחן בפינת החדר.','הכיסא באמצע החדר.'],
+  'I loved my dog from the moment I saw her.':['אהבתי את הכלבה שלי מהיום שקניתי אותה.','לא אהבתי את הכלבה שלי כשראיתי אותה.'],
+  'Wait a moment, please.':['חכי שעה, בבקשה.','בואי מהר, בבקשה.'],
+  'Mr. Brown is a police officer.':['גברת בראון היא שוטרת.','מר בראון הוא רופא.'],
+  'Mr. Cohen teaches math.':['גברת כהן מלמדת חשבון.','מר כהן לומד חשבון.'],
+  'Mrs. Jones is my neighbor.':['מר ג׳ונס הוא השכן שלי.','גברת ג׳ונס היא המורה שלי.'],
+  'Mrs. Smith lives close to the sea.':['מר סמית גר קרוב לים.','גברת סמית גרה רחוק מהים.'],
+  "Don't forget to pack your toothbrush.":['אל תשכחי לקנות מברשת שיניים.','תשכחי לארוז את מברשת השיניים.'],
+  'I pack my school bag every evening.':['אני אורזת את התיק שלי כל בוקר.','אני פותחת את התיק שלי כל ערב.'],
+  'My uncle is a good worker.':['דוד שלי טבח טוב.','דוד שלי עובד לא טוב.'],
+  'Every worker gets a break at noon.':['כל עובד מקבל הפסקה בערב.','רק עובד אחד מקבל הפסקה בצהריים.'],
+  'I walk along the street to get home.':['אני הולכת דרך הפארק כדי להגיע הביתה.','אני רצה לאורך הרחוב כדי להגיע לבית הספר.'],
+  'We ride our bikes along the beach.':['אנחנו הולכים לאורך החוף.','אנחנו רוכבים על האופניים דרך היער.'],
+  "There aren't a lot of buildings in the countryside.":['יש הרבה בניינים באזור הכפרי.','אין הרבה עצים באזור הכפרי.'],
+  'Living in the countryside is very quiet.':['לגור באזור הכפרי זה רועש מאוד.','לגור בעיר זה שקט מאוד.'],
+  'Can you help me make a decision?':['את יכולה לעזור לי להכין עוגה?','את יכולה להסביר לי את ההחלטה?'],
+  "It's a hard decision.":['זו החלטה קלה.','זו שאלה קשה.'],
+  'Please explain why you are late.':['בבקשה תגידי מתי תגיעי.','בבקשה תסבירי למה הקדמת.'],
+  'Can you explain the game to me?':['את יכולה לשחק איתי במשחק?','את יכולה להזכיר לי את המשחק?'],
+  'I always bring extra pencils to school.':['אני אף פעם לא מביאה עפרונות לבית הספר.','אני תמיד שוכחת עפרונות בבית הספר.'],
+  "There's an extra bed in my room.":['אין מיטה בחדר שלי.','יש מיטה נוספת בחדר של אחי.'],
+  "Yes, I'm happy to teach you.":['לא, אני לא רוצה ללמד אותך.','כן, אני שמחה ללמוד איתך.'],
+  'We are happy to help you.':['אנחנו עסוקים מכדי לעזור לך.','אנחנו שמחים לראות אותך.'],
+  'No one in my class rides a horse to school.':['כולם בכיתה שלי רוכבים על סוס לבית הספר.','רק ילד אחד בכיתה שלי רוכב על סוס לבית הספר.'],
+  "There's no one at home.":['כולם בבית.','אין אף אחד בבית הספר.'],
+  "No problem. Let's get your book.":['יש בעיה. אין לך ספר.','אין בעיה. בואי נקרא את הספר שלך.'],
+  'Can you help me? Sure, no problem!':['את יכולה לעזור לי? לא, אין לי זמן!','אני יכולה לעזור לך? בטח, אין בעיה!'],
+  'People pay for things they get from a store.':['אנשים מקבלים דברים בחינם מחנות.','אנשים משלמים על דברים שהם מוכרים בחנות.'],
+  'Dad pays for the pizza.':['אבא מכין את הפיצה.','אמא משלמת על הפיצה.'],
+  'Mrs. Davis is a pleasant person.':['גברת דייוויס היא אדם לא נעים.','מר דייוויס הוא אדם נעים.'],
+  'The weather is very pleasant today.':['מזג האוויר נורא היום.','מזג האוויר היה נעים מאוד אתמול.'],
+  "Are you surprised? It's a party for you!":['את עייפה? זו מסיבה בשבילך!','את מופתעת? זו מסיבה בשביל אחותך!'],
+  "I'm surprised that you know my name.":['אני שמחה שאת יודעת איך קוראים לי.','אני מופתעת שאת לא יודעת איך קוראים לי.'],
+  'People usually come in through the door.':['אנשים בדרך כלל נכנסים דרך החלון.','אנשים בדרך כלל יוצאים דרך הדלת.'],
+  'The cat jumps in through the window.':['החתול קופץ החוצה דרך הדלת.','הכלב קופץ פנימה דרך החלון.'],
+  'Dina plays basketball from 16:00 till 18:00.':['דינה משחקת כדורגל מ־16:00 עד 18:00.','דינה משחקת כדורסל מ־18:00 עד 20:00.'],
+  'Wait here till I come back.':['חכי כאן עד שאלך.','לכי מכאן עד שאחזור.'],
+});
+
+/* ================= UNIT 2 TEST: grammar, reading, listening and writing material =================
+   All texts are written for the game, in the style of the book (Unit 2 "Cool Jobs"), not copied from it.
+   Used by skills.js (the generators) and exam.js (the test screen). */
+const EXAM={id:'u2',name:'מבחן Unit 2 · Cool Jobs',date:'2027-01-11',
+  parts:[['1','Kids at Work'],['2','A Model Builder'],['3','Food Jobs'],['4','Heroes'],['5','The Story']]};
+
+/* ---------- Present Simple templates ----------
+   subject: [text, person (3 = he/she/it, else plural or I/you), pronoun for short answers, keep capital in mid-sentence] */
+const PS_SUBJ=[['I',1,'I',1],['You',2,'you'],['We',4,'we'],['They',4,'they'],['He',3,'he'],['She',3,'she'],['It',3,'it'],
+  ['My sister',3,'she'],['My brother',3,'he'],['Mr. Brown',3,'he',1],['Mrs. Cohen',3,'she',1],['The cat',3,'it'],['Noa',3,'she',1],['Ben',3,'he',1],
+  ['Ella and I',4,'we',1],['My parents',4,'they'],['Our teacher',3,'she'],['The workers',4,'they'],['Dad',3,'he',1],['My friends',4,'they'],
+  ['The kids',4,'they'],['Grandma',3,'she',1],['The dog',3,'it'],['Tom and Dan',4,'they',1]];
+// [verb, rest of the sentence, who can do it: a = anyone, p = people only]
+const PS_VERB=[['feed','the fish every morning','p'],['pack','a bag for the trip','p'],['watch','TV after school','p'],['fix','old bikes','p'],
+  ['wash','the dishes after dinner','p'],['go','to the park on Friday','a'],['do','homework in the evening','p'],['study','English every day','p'],
+  ['fly','a model helicopter','p'],['carry','the heavy boxes','p'],['play','the guitar','p'],['pay','for the pizza','p'],['explain','the game to us','p'],
+  ['teach','math at our school','p'],['catch','the bus at seven','p'],['miss','the bus on Monday','p'],['have','lunch at school','a'],['hate','cold water','a'],
+  ['cry','at sad movies','p'],['enjoy','long walks','a'],['buy','bread at the store','p'],['look after','the baby','p'],['come back','home at five','a'],
+  ['pick up','the toys','p'],['join','the dance class','p'],['remind','me about the test','p'],['mix','the eggs and the flour','p'],['finish','work at six','p'],
+  ['try','new food','p'],['sleep','during the day','a'],['brush','the horse','p'],['worry','about tests','p'],['touch','the hot plate','p'],['live','in the country','a']];
+const PS_ANIMAL=new Set(['The cat','It','The dog']);
+
+/* ---------- question words: [question with ___, answer] ---------- */
+const WH_BANK=[
+  ['___ do you live?','I live in Tel Aviv.','Where'],['___ is your teacher?','Mrs. Levi.','Who'],['___ do you get up?','At seven o\'clock.','When'],
+  ['___ do you like pizza?','Because it\'s yummy!','Why'],['___ is in your bag?','My books and a sandwich.','What'],['___ does Albert work?','At a toy store.','Where'],
+  ['___ does he build?','Huge models.','What'],['___ does the dog walker start work?','After school.','When'],['___ do you help your mom?','Because she is tired.','Why'],
+  ['___ helps you with your homework?','My big brother.','Who'],['___ does she do in her spare time?','She reads books.','What'],['___ do the cooks work?','In a big kitchen.','Where'],
+  ['___ is your birthday?','In May.','When'],['___ is that man?','He\'s my uncle.','Who'],['___ are you sad?','Because I lost my cat.','Why'],
+  ['___ is your dream job?','A vet.','What'],['___ do they go on Saturday?','To the beach.','Where'],['___ does the store open?','At nine.','When'],
+  ['___ feeds the animals on the farm?','Mr. Harris.','Who'],['___ do you wash your hands?','Because they are dirty.','Why'],['___ color is your bike?','Blue.','What'],
+  ['___ does your dad come back from work?','At six.','When'],['___ do you keep your models?','In my room.','Where'],['___ is your favorite singer?','Noa Kirel.','Who'],
+  ['___ does Megan take pictures?','Because she loves animals.','Why'],['___ do you eat for breakfast?','Eggs and bread.','What'],['___ is the helicopter?','Over the field.','Where'],
+  ['___ do you visit your grandma?','On Fridays.','When'],['___ looks after the baby?','My aunt.','Who'],['___ does the chef cook?','Pasta and soup.','What'],
+];
+
+/* ---------- "which sentence is correct?" mistakes that show up in her work (fixed: written by hand) ---------- */
+const ERR_BANK=[
+  ['My sister doesn\'t like dogs.',['My sister doesn\'t likes dogs.','My sister don\'t like dogs.','My sister not like dogs.']],
+  ['School doesn\'t start at nine.',['School don\'t start at nine.','School doesn\'t starts at nine.','School not starts at nine.']],
+  ['I play the guitar.',['I play at guitar.','I plays the guitar.','I playing the guitar.']],
+  ['He lives in the USA.',['He live in the USA.','He lives in USA.','He living in the USA.']],
+  ['Does she watch TV?',['Do she watch TV?','Does she watches TV?','Is she watch TV?']],
+  ['They don\'t eat meat.',['They doesn\'t eat meat.','They don\'t eats meat.','They not eat meat.']],
+  ['My dad fixes cars.',['My dad fixs cars.','My dad fix cars.','My dad fixies cars.']],
+  ['Ben studies every day.',['Ben studys every day.','Ben study every day.','Ben studyes every day.']],
+  ['Do you like music?',['Does you like music?','Do you likes music?','Are you like music?']],
+  ['Where does he work?',['Where do he work?','Where does he works?','Where he work?']],
+  ['She has a big dog.',['She have a big dog.','She haves a big dog.','She hass a big dog.']],
+  ['Noa goes to dance class.',['Noa go to dance class.','Noa gos to dance class.','Noa goies to dance class.']],
+  ['We don\'t have homework today.',['We doesn\'t have homework today.','We don\'t has homework today.','We not have homework today.']],
+  ['The cat sleeps all day.',['The cat sleep all day.','The cat sleepes all day.','The cat sleepies all day.']],
+  ['Does your brother play football?',['Do your brother play football?','Does your brother plays football?','Is your brother play football?']],
+  ['My friends walk to school.',['My friends walks to school.','My friends walkes to school.','My friends is walk to school.']],
+  ['He plays football in his spare time.',['He play football in his spare time.','He plaies football in his spare time.','He playes football in his spare time.']],
+  ['Why do you like your job?',['Why does you like your job?','Why do you likes your job?','Why you like your job?']],
+  ['Mr. Harris doesn\'t feed the cows.',['Mr. Harris don\'t feed the cows.','Mr. Harris doesn\'t feeds the cows.','Mr. Harris not feed the cows.']],
+  ['What does the chef cook?',['What do the chef cook?','What does the chef cooks?','What the chef cooks?']],
+];
+
+/* ---------- possessives (optional topic) ---------- */
+const POSS_BANK=[
+  ['Dana has a cat. ___ cat is white.','Her',['His','Their','Its']],['Tom has a bike. ___ bike is new.','His',['Her','Our','Your']],
+  ['We have a dog. ___ dog is huge.','Our',['We','Their','Us']],['They have a car. ___ car is red.','Their',['There','They','Our']],
+  ['I have a model plane. ___ plane is small.','My',['Me','I','Mine']],['The dog has a ball. ___ ball is blue.','Its',['It\'s','His','Their']],
+  ['You have a nice room. ___ room is clean.','Your',['You','You\'re','Yours']],['This is the bag of my sister. It\'s my ___ bag.','sister\'s',['sisters','sister','sisters\'s']],
+  ['The book of Ben = ___ book.','Ben\'s',['Bens','Ben','Bens\'s']],['Mr. and Mrs. Brown have a farm. ___ farm is big.','Their',['His','Her','There']],
+  ['Noa and I have a project. ___ project is about animals.','Our',['My','Their','We']],['Grandpa has a garden. ___ garden is pleasant.','His',['Her','Its','Him']],
+];
+/* ---------- imperatives (optional topic): recipes, signs, rules ---------- */
+const IMP_BANK=[
+  ['___ the eggs and the sugar.','Mix',['Mixes','Mixing','To mixes']],['___ the milk into a bowl.','Pour',['Pours','Pouring','Poured']],
+  ['___ swim here! It\'s dangerous.','Don\'t',['Doesn\'t','Not','No']],['___ your hands with soap.','Wash',['Washes','Washing','Washs']],
+  ['___ feed the animals!','Don\'t',['Doesn\'t','Isn\'t','Not']],['___ the cake for 30 minutes.','Bake',['Bakes','Baking','Baked']],
+  ['___ the paper up, please.','Pick',['Picks','Picking','Picked']],['___ quiet in the library.','Be',['Is','Are','Being']],
+  ['___ touch the hot plate!','Don\'t',['Doesn\'t','Not','Aren\'t']],['___ the onion into small pieces.','Cut',['Cuts','Cutting','Cuted']],
+];
+
+/* ---------- reading: original passages with questions ----------
+   q types: mc (4 options), tf (true / false), who (who could say this?). ev = the sentence in the text that shows the answer. */
+const READING=[
+  {id:'r_dog',title:'A Dog Walker',part:'1',text:
+`My name is Megan and I'm twelve. I have a job! I'm a dog walker. Every day after school, I take three dogs for a walk in the park. Their names are Max, Bella and Rocky. Max is huge, but he is very quiet. Bella is small and she runs all the time. Rocky doesn't like other dogs, so I always walk him alone. The owners pay me 20 shekels a week for each dog. I don't spend the money. I want to buy a camera, because in the future I want to take pictures of animals.`,
+   he:'קוראים לי מייגן ואני בת שתים־עשרה. יש לי עבודה! אני מוציאה כלבים לטיול. כל יום אחרי בית הספר אני לוקחת שלושה כלבים להליכה בפארק: מקס, בלה ורוקי. מקס ענק אבל שקט מאוד. בלה קטנה ורצה כל הזמן. רוקי לא אוהב כלבים אחרים, אז אני תמיד מוציאה אותו לבד. הבעלים משלמים לי 20 שקל בשבוע על כל כלב. אני לא מוציאה את הכסף. אני רוצה לקנות מצלמה, כי בעתיד אני רוצה לצלם חיות.',
+   qs:[
+    {t:'mc',q:'When does Megan walk the dogs?',a:'After school',o:['Before school','On Saturday only','At night'],ev:'Every day after school, I take three dogs for a walk in the park.'},
+    {t:'tf',q:'Max is small and he runs all the time.',a:false,ev:'Max is huge, but he is very quiet.'},
+    {t:'mc',q:'Why does Megan walk Rocky alone?',a:'He doesn\'t like other dogs.',o:['He is very old.','He is huge.','He runs all the time.'],ev:'Rocky doesn\'t like other dogs, so I always walk him alone.'},
+    {t:'mc',q:'How much money does Megan get for each dog every week?',a:'20 shekels',o:['3 shekels','12 shekels','60 shekels'],ev:'The owners pay me 20 shekels a week for each dog.'},
+    {t:'tf',q:'Megan spends all her money on sweets.',a:false,ev:'I don\'t spend the money.'},
+    {t:'mc',q:'What does Megan want to do in the future?',a:'Take pictures of animals',o:['Be a teacher','Build models','Work in a kitchen'],ev:'in the future I want to take pictures of animals.'},
+   ]},
+  {id:'r_model',title:'Big Models, Small Pieces',part:'2',text:
+`Daniel is a model builder. He builds huge models from very small pieces. His models are as big as a car, and some of them are as tall as a door! Daniel works at a toy company. Each model takes him about two months. During the day he builds, and in the evening he answers letters from kids. Kids often ask him: "Is it hard?" Daniel says: "Yes, it's hard, but I love it very much. Imagine a job that is also your hobby!" In his spare time Daniel doesn't build models. He plays football with his friends.`,
+   he:'דניאל בונה דגמים. הוא בונה דגמים ענקיים מחלקים קטנים מאוד. הדגמים שלו גדולים כמו מכונית, וחלק מהם גבוהים כמו דלת! דניאל עובד בחברת צעצועים. כל דגם לוקח לו בערך חודשיים. במשך היום הוא בונה, ובערב הוא עונה למכתבים מילדים. ילדים שואלים אותו: "זה קשה?" דניאל אומר: "כן, זה קשה, אבל אני אוהב את זה מאוד. דמיינו עבודה שהיא גם התחביב שלכם!" בזמן הפנוי שלו דניאל לא בונה דגמים. הוא משחק כדורגל עם החברים שלו.',
+   qs:[
+    {t:'mc',q:'What are Daniel\'s models made of?',a:'Very small pieces',o:['Big pieces of wood','Paper','Old cars'],ev:'He builds huge models from very small pieces.'},
+    {t:'tf',q:'Some of Daniel\'s models are as tall as a door.',a:true,ev:'some of them are as tall as a door!'},
+    {t:'mc',q:'How long does Daniel work on each model?',a:'About two months',o:['About two days','About two weeks','About two years'],ev:'Each model takes him about two months.'},
+    {t:'mc',q:'What does Daniel do in the evening?',a:'He answers letters from kids.',o:['He builds models.','He plays football.','He goes to the toy store.'],ev:'in the evening he answers letters from kids.'},
+    {t:'who',q:'Who could say: "My job is also my hobby!"?',a:'Daniel',o:['A kid who writes a letter','Daniel\'s friend','A football player'],ev:'Imagine a job that is also your hobby!'},
+    {t:'tf',q:'Daniel builds models in his spare time too.',a:false,ev:'In his spare time Daniel doesn\'t build models.'},
+   ]},
+  {id:'r_chef',title:'A Day in the Kitchen',part:'3',text:
+`Sara is a chef in a small restaurant. She gets up at six o'clock every morning. First, she goes to the market and buys fresh vegetables. Then she comes back to the restaurant and starts to cook. Sara doesn't use a lot of salt, and she never puts too much sugar in her cakes. "Food must be healthy and tasty," she explains. Her favorite dish is vegetable soup. The restaurant is open from twelve till ten at night. Sara is tired at the end of the day, but she is happy.`,
+   he:'שרה היא שפית במסעדה קטנה. היא קמה בשש כל בוקר. קודם היא הולכת לשוק וקונה ירקות טריים. אחר כך היא חוזרת למסעדה ומתחילה לבשל. שרה לא משתמשת בהרבה מלח, והיא אף פעם לא שמה יותר מדי סוכר בעוגות. "אוכל צריך להיות בריא וטעים," היא מסבירה. המנה האהובה עליה היא מרק ירקות. המסעדה פתוחה מ־12 עד 10 בלילה. שרה עייפה בסוף היום, אבל היא מאושרת.',
+   qs:[
+    {t:'mc',q:'What does Sara do first every morning?',a:'She goes to the market.',o:['She bakes cakes.','She opens the restaurant.','She makes soup.'],ev:'First, she goes to the market and buys fresh vegetables.'},
+    {t:'tf',q:'Sara puts a lot of sugar in her cakes.',a:false,ev:'she never puts too much sugar in her cakes.'},
+    {t:'mc',q:'What is Sara\'s favorite dish?',a:'Vegetable soup',o:['Chocolate cake','Pizza','Fish and chips'],ev:'Her favorite dish is vegetable soup.'},
+    {t:'mc',q:'When does the restaurant close?',a:'At ten at night',o:['At six in the morning','At twelve','At six in the evening'],ev:'The restaurant is open from twelve till ten at night.'},
+    {t:'who',q:'Who could say: "Don\'t put a lot of salt in the food!"?',a:'Sara',o:['A dog walker','A model builder','A pilot'],ev:'Sara doesn\'t use a lot of salt'},
+   ]},
+  {id:'r_hero',title:'A Hero at the Pool',part:'4',text:
+`Last summer, a small boy was in danger at our city pool. He was in the deep water and he couldn't swim. Lisa, the lifeguard, saw him. She jumped into the water and swam to him very fast. She pulled him out of the water and the boy was OK. Lisa is only nineteen. She studies at the university, and in the summer she works at the pool. "I'm not a hero," she says. "This is my job. Every lifeguard can do it." But the boy's family doesn't agree. They think Lisa is a real hero.`,
+   he:'בקיץ שעבר ילד קטן היה בסכנה בבריכה העירונית. הוא היה במים העמוקים ולא ידע לשחות. ליסה, המצילה, ראתה אותו. היא קפצה למים ושחתה אליו מהר מאוד. היא משכה אותו מהמים והילד היה בסדר. ליסה רק בת תשע־עשרה. היא לומדת באוניברסיטה ובקיץ עובדת בבריכה. "אני לא גיבורה," היא אומרת. "זו העבודה שלי. כל מציל יכול לעשות את זה." אבל המשפחה של הילד לא מסכימה. הם חושבים שליסה היא גיבורה אמיתית.',
+   qs:[
+    {t:'mc',q:'Why was the boy in danger?',a:'He couldn\'t swim.',o:['He was sick.','He was alone at home.','He was in a fire.'],ev:'He was in the deep water and he couldn\'t swim.'},
+    {t:'tf',q:'Lisa is a lifeguard.',a:true,ev:'Lisa, the lifeguard, saw him.'},
+    {t:'mc',q:'What does Lisa do during the year?',a:'She studies at the university.',o:['She works at the pool.','She teaches swimming.','She is a police officer.'],ev:'She studies at the university, and in the summer she works at the pool.'},
+    {t:'who',q:'Who could say: "Lisa saved our boy!"?',a:'The boy\'s family',o:['Lisa','Another lifeguard','Lisa\'s teacher'],ev:'They think Lisa is a real hero.'},
+    {t:'tf',q:'Lisa thinks she is a hero.',a:false,ev:'"I\'m not a hero," she says.'},
+   ]},
+  {id:'r_farm',title:'A Week on the Farm',part:'5',text:
+`Every summer, Ellen goes away to the countryside. She stays with her grandparents, Mr. and Mrs. Harris, on their farm. There are no buildings near the farm, only fields and trees. Ellen gets up early to feed the chickens. Then she helps her grandpa look after the cows. She doesn't like the cows very much, because they are huge, but she loves the horses. In the afternoon Ellen walks along the river with her grandma. There is no TV on the farm, but Ellen doesn't mind. "It's very quiet and pleasant here," she says.`,
+   he:'כל קיץ אלן נוסעת לאזור הכפרי. היא גרה אצל סבא וסבתא שלה, מר וגברת האריס, בחווה שלהם. אין בניינים ליד החווה, רק שדות ועצים. אלן קמה מוקדם להאכיל את התרנגולות. אחר כך היא עוזרת לסבא לטפל בפרות. היא לא כל כך אוהבת את הפרות, כי הן ענקיות, אבל היא אוהבת את הסוסים. אחר הצהריים אלן הולכת לאורך הנהר עם סבתא. אין טלוויזיה בחווה, אבל לאלן זה לא מפריע. "שקט ונעים מאוד כאן," היא אומרת.',
+   qs:[
+    {t:'mc',q:'Where do Ellen\'s grandparents live?',a:'On a farm',o:['In a big city','Near the beach','In a building'],ev:'She stays with her grandparents, Mr. and Mrs. Harris, on their farm.'},
+    {t:'mc',q:'What does Ellen do early in the morning?',a:'She feeds the chickens.',o:['She watches TV.','She rides a horse.','She walks along the river.'],ev:'Ellen gets up early to feed the chickens.'},
+    {t:'tf',q:'Ellen loves the cows.',a:false,ev:'She doesn\'t like the cows very much'},
+    {t:'mc',q:'Who does Ellen walk with in the afternoon?',a:'Her grandma',o:['Her grandpa','Her friends','The horses'],ev:'In the afternoon Ellen walks along the river with her grandma.'},
+    {t:'tf',q:'Ellen is sad because there is no TV on the farm.',a:false,ev:'There is no TV on the farm, but Ellen doesn\'t mind.'},
+   ]},
+  {id:'r_cook',title:'Grandpa\'s Surprise',part:'5',text:
+`Grandpa Joe was a cook in a big hotel for forty years. Now he doesn't work, but he still loves to cook. Every Friday he makes dinner for the whole family. This week he made a decision: "No one helps me in the kitchen! It's a surprise." We waited in the garden. At seven o'clock Grandpa opened the door and we went in through the kitchen. The table was full of food: soup, fish, rice and a huge chocolate cake. We were all very surprised. "Thank you, Grandpa!" we said. "No problem," he smiled. "I'm happy to cook for you."`,
+   he:'סבא ג׳ו היה טבח במלון גדול ארבעים שנה. עכשיו הוא לא עובד, אבל הוא עדיין אוהב לבשל. כל שישי הוא מכין ארוחת ערב לכל המשפחה. השבוע הוא קיבל החלטה: "אף אחד לא עוזר לי במטבח! זו הפתעה." חיכינו בגינה. בשבע סבא פתח את הדלת ונכנסנו דרך המטבח. השולחן היה מלא אוכל: מרק, דג, אורז ועוגת שוקולד ענקית. כולנו היינו מופתעים מאוד. "תודה, סבא!" אמרנו. "אין בעיה," הוא חייך. "אני שמח לבשל בשבילכם."',
+   qs:[
+    {t:'mc',q:'What was Grandpa Joe\'s job?',a:'He was a cook in a hotel.',o:['He was a teacher.','He was a farmer.','He was a police officer.'],ev:'Grandpa Joe was a cook in a big hotel for forty years.'},
+    {t:'tf',q:'Grandpa Joe still works at the hotel.',a:false,ev:'Now he doesn\'t work, but he still loves to cook.'},
+    {t:'mc',q:'Why did no one help Grandpa in the kitchen?',a:'It was a surprise.',o:['Everyone was at school.','The kitchen was small.','Grandpa was angry.'],ev:'"No one helps me in the kitchen! It\'s a surprise."'},
+    {t:'mc',q:'How did the family go into the house?',a:'Through the kitchen',o:['Through the window','Through the garden door','Along the river'],ev:'we went in through the kitchen.'},
+    {t:'who',q:'Who could say: "I\'m happy to cook for you."?',a:'Grandpa Joe',o:['The hotel manager','The kids','Grandma'],ev:'"I\'m happy to cook for you."'},
+   ]},
+];
+
+/* ---------- listening: a short text read aloud, then a question ---------- */
+const LISTEN=[
+  {say:'Hi, I\'m Tom. I walk dogs after school. I don\'t walk dogs on Saturday.',q:'When doesn\'t Tom walk dogs?',a:'On Saturday',o:['After school','On Monday','In the morning']},
+  {say:'My mom is a vet. She looks after sick animals. She works from eight till four.',q:'What is Mom\'s job?',a:'A vet',o:['A cook','A teacher','A police officer']},
+  {say:'Albert builds models from small pieces. His favorite model is a helicopter.',q:'What is Albert\'s favorite model?',a:'A helicopter',o:['A car','A ship','A castle']},
+  {say:'Dana doesn\'t like fish. She likes pasta and salad.',q:'What doesn\'t Dana like?',a:'Fish',o:['Pasta','Salad','Pizza']},
+  {say:'Ben gets up at seven. He eats breakfast and catches the bus at half past seven.',q:'When does Ben catch the bus?',a:'At half past seven',o:['At seven','At eight','At half past eight']},
+  {say:'My brother is a chef. He cooks in a big hotel. In his spare time he plays the guitar.',q:'What does the brother do in his spare time?',a:'He plays the guitar.',o:['He cooks.','He reads books.','He plays football.']},
+  {say:'Mr. Harris lives in the country. He has cows, horses and chickens. He feeds them every morning.',q:'Where does Mr. Harris live?',a:'In the country',o:['In a big city','Near the sea','In a hotel']},
+  {say:'Lisa is a lifeguard. She works at the pool in the summer. In the winter she studies.',q:'What does Lisa do in the winter?',a:'She studies.',o:['She works at the pool.','She swims.','She teaches.']},
+  {say:'Please don\'t forget: pack your bag, take a hat and bring extra water for the trip.',q:'What do you need to bring for the trip?',a:'Extra water',o:['Extra food','A camera','A ball']},
+  {say:'Noa and her sister go to dance class on Tuesday. They don\'t go on Thursday.',q:'When do the girls go to dance class?',a:'On Tuesday',o:['On Thursday','Every day','On Friday']},
+  {say:'My grandpa is a police officer. He helps people and he stops cars when they go too fast.',q:'What is Grandpa\'s job?',a:'A police officer',o:['A taxi driver','A doctor','A cook']},
+  {say:'The model is huge! It is as tall as my dad, and it has three thousand pieces.',q:'How tall is the model?',a:'As tall as Dad',o:['As tall as a door','As tall as a car','As tall as a kid']},
+  {say:'Kelly is looking after her little brother. Their parents come back at nine.',q:'When do the parents come back?',a:'At nine',o:['At five','At seven','At ten']},
+  {say:'I hate cold weather, but I love the rain. My favorite season is spring.',q:'What is the speaker\'s favorite season?',a:'Spring',o:['Winter','Summer','Fall']},
+  {say:'Mrs. Cohen teaches English. Her students like her because she explains everything well.',q:'Why do the students like Mrs. Cohen?',a:'She explains well.',o:['She gives no homework.','She sings in class.','She is very funny.']},
+  {say:'At the restaurant, Dad pays for the pizza and I pay for the ice cream.',q:'What does the speaker pay for?',a:'The ice cream',o:['The pizza','The drinks','The salad']},
+];
+
+/* ---------- writing: describe a picture (book p. 72 style), with present simple ----------
+   pic: emoji scene; name: label on the picture; s: the sentence (final punctuation separate); trap: wrong tiles; he: Hebrew */
+const WRITE_SCENES=[
+  {pic:'👴🥛🥣',name:'Grandpa',s:'Grandpa pours the milk',trap:['pour','is'],he:'סבא מוזג את החלב.'},
+  {pic:'👩‍🍳🍰',name:'Mom',s:'Mom bakes a cake',trap:['bake','are'],he:'אמא אופה עוגה.'},
+  {pic:'👦🐕🌳',name:'Ben',s:'Ben walks the dog',trap:['walk','do'],he:'בן מוציא את הכלב לטיול.'},
+  {pic:'👧🐟',name:'Noa',s:'Noa feeds the fish',trap:['feed','is'],he:'נועה מאכילה את הדגים.'},
+  {pic:'👨‍👩🍽️',name:'',s:'My parents wash the dishes',trap:['washes','is'],he:'ההורים שלי שוטפים את הכלים.'},
+  {pic:'👨‍🔧🚲',name:'Dad',s:'Dad fixes the bike',trap:['fix','fixs'],he:'אבא מתקן את האופניים.'},
+  {pic:'👧📖🛏️',name:'Dana',s:'Dana reads a book in bed',trap:['read','reading'],he:'דנה קוראת ספר במיטה.'},
+  {pic:'👦👦⚽',name:'',s:'The boys play football',trap:['plays','is'],he:'הבנים משחקים כדורגל.'},
+  {pic:'👵☕',name:'Grandma',s:'Grandma drinks tea',trap:['drink','drinking'],he:'סבתא שותה תה.'},
+  {pic:'🧑‍🍳🥗',name:'The chef',s:'The chef cuts the vegetables',trap:['cut','cuting'],he:'השף חותך את הירקות.'},
+  {pic:'👧🎒',name:'Ella',s:'Ella packs her bag',trap:['pack','packes'],he:'אלה אורזת את התיק שלה.'},
+  {pic:'🐱😴🛋️',name:'',s:'The cat sleeps on the sofa',trap:['sleep','is'],he:'החתול ישן על הספה.'},
+  {pic:'👦🧱🚁',name:'Albert',s:'Albert builds a helicopter',trap:['build','building'],he:'אלברט בונה מסוק.'},
+  {pic:'👩‍🏫📝',name:'The teacher',s:'The teacher explains the lesson',trap:['explain','explaines'],he:'המורה מסבירה את השיעור.'},
+  {pic:'👧🧸',name:'Kelly',s:'Kelly picks up the toys',trap:['pick','picking'],he:'קלי מרימה את הצעצועים.'},
+  {pic:'👦🎸',name:'Tom',s:'Tom plays the guitar',trap:['play','plaies'],he:'טום מנגן בגיטרה.'},
+  {pic:'👮🚗',name:'',s:'The police officer stops the car',trap:['stop','stopping'],he:'השוטר עוצר את המכונית.'},
+  {pic:'👧👦🍕',name:'',s:'The kids eat pizza',trap:['eats','is'],he:'הילדים אוכלים פיצה.'},
+  {pic:'🧒🦷🪥',name:'Dan',s:'Dan brushes his teeth',trap:['brush','brushs'],he:'דן מצחצח שיניים.'},
+  {pic:'👩‍🌾🐄',name:'Mrs. Harris',s:'Mrs. Harris looks after the cows',trap:['look','looking'],he:'גברת האריס מטפלת בפרות.'},
+  {pic:'🧒😢🎬',name:'',s:'My brother doesn\'t like sad movies',trap:['likes','don\'t'],he:'אחי לא אוהב סרטים עצובים.'},
+  {pic:'👧🍅🚫',name:'Maya',s:'Maya doesn\'t eat tomatoes',trap:['eats','don\'t'],he:'מאיה לא אוכלת עגבניות.'},
+];
+
 /* ================= UNSEEN PASSAGES (game D7) =================
    Short reading passages with blanks, like an unseen at school. A blank is {word_id|form}: word_id is the word's id
    (its English in lower case, spaces as _), form is exactly what fits there (gave out, smells, grams...).
@@ -716,12 +1419,12 @@ const S={
   defaults(){ return {
     v:SCHEMA, created:Date.now(), savedAt:0, stars:0, trophies:0,
     prefs:{speech:true,sfx:true,music:false,rate:.85,enVoice:'',heVoice:'',voiceVol:1,sfxVol:.8,musicVol:.55,hebInstr:false},
-    settings:{minutes:6,lists:{},words:{}},     // lists: {listId:false} disables a list; words: {wordId:false}
+    settings:{minutes:6,lists:{},words:{},exam:{date:'',opt:{poss:false,imp:false}}},     // lists: {listId:false} disables a list; words: {wordId:false}
     lists:[], words:[],                           // lists and words added by the parent (importer)
     removed:{lists:{}},                           // built-in lists the parent deleted (e.g. the demo list)
     look:{outfit:'auto',color:'orig',acc:'',accColor:'auto',fx:'',bg:'auto'}, // one look everywhere; outfit 'auto' = the studio's outfit
     skills:{}, history:[], sessions:[], shows:{},
-    counters:{daily:0,studio:{},games:{},bestCombo:0,unseen:{}},
+    counters:{daily:0,studio:{},games:{},bestCombo:0,unseen:{},reading:{},exam:0},
     lastStudio:'ballet', seenUnlocks:null, qCount:0
   };},
   load(){
@@ -1183,6 +1886,10 @@ function unseenQuestion(p){
   shuffle(blanks).forEach(b=>{ const fs=C.forms(b.w), fi=Math.max(0,fs.indexOf(b.form.toLowerCase()));
     const alt=shuffle(fs.filter(ok))[0]; if(alt) wrong.push(alt);
     const sim=!p.auto&&b.w.sim.map(id=>C.word(id)).filter(Boolean)[0]; if(sim){ const sf=C.forms(sim); const f=sf[Math.min(fi,sf.length-1)]; if(ok(f)) wrong.push(f); } });
+  // words without other forms (adjectives, prepositions): fill up with words of the same list that do not fit
+  if(wrong.length<3){ const inP=new Set(blanks.map(b=>b.w.id)), bpos=new Set(blanks.map(b=>b.w.pos));
+    const cand=C.allWords().filter(x=>!inP.has(x.id)&&x.lists.some(l=>(p.lists||[]).includes(l))&&!blanks.some(b=>clash(b.w,x)||b.w.sim.includes(x.id)||x.sim.includes(b.w.id)));
+    for(const strict of [true,false]) shuffle(cand).forEach(x=>{ if(wrong.length>=3||(strict&&bpos.has(x.pos))) return; const f=x.en.toLowerCase(); if(ok(f)) wrong.push(f); }); }
   const nWrong=Math.min(wrong.length,Math.max(3,Math.ceil(blanks.length*.9)));
   const bank=shuffle(answers.concat(shuffle(wrong).slice(0,nWrong)));
   return {kind:'cloze',instr:'קראי את הקטע ובחרי לכל מקום את המילה בצורה הנכונה',passage:p,parts,blanks,bank,words:[...new Map(blanks.map(b=>[b.w.id,b.w])).values()]};
@@ -1196,7 +1903,7 @@ const STUDIOS={
   jazz:{he:'ג׳אז',en:'Jazz',color:'#ffcf3f',color2:'#ff7a59',gens:['C1','C2'],bpm:120,family:'C',tag:'איות'},
   contemporary:{he:'מודרני',en:'Contemporary',color:'#3fc6c0',color2:'#8fe3c8',gens:['D1','D4','D5','D2','D6','D7','D3'],bpm:72,family:'D',tag:'משפטים וקריאה'},
 };
-const studioOfGen=g=>STYLES.find(s=>STUDIOS[s].gens.includes(g));
+const studioOfGen=g=>(GEN[g]&&GEN[g].studio)||STYLES.find(s=>STUDIOS[s].gens.includes(g));
 
 /* ---------- session planner ----------
    plan.type: 'daily' (adaptive mix of all studios) | 'studio' (one studio, optional single game) | 'show' (exam on one list) */
@@ -1204,14 +1911,21 @@ function newSession(type,o={}){
   const ses={type,studio:o.studio||null,gen:o.gen||null,list:o.list||null,qi:0,queue:[],retry:[],recentGens:[],recentWords:[],newCount:0,
     results:[],points:0,combo:0,bestCombo:0,start:Date.now(),practiced:new Set(),wrongWords:new Set()};
   POOL=o.list?C.words(o.list):null;
-  if(type==='show'){ ses.total=15; ses.noHints=true; ses.noRetry=true; }
+  if(type==='exam'){ // the Unit 2 test: o.sec = mix | vocab | grammar | read | listen | write; o.part = book part; o.age = old | new
+    ses.sec=o.sec||'mix'; ses.part=o.part||''; ses.age=o.age||'';
+    POOL=ses.sec==='mix'||ses.sec==='vocab'?examWords({part:ses.part,age:ses.age}):[];
+    ses.extra=o.skill?[SKILL_BY_ID[o.skill]]:ses.sec==='vocab'?[]:examSkills(ses.sec); ses.skill=o.skill||'';
+    ses.total={mix:14,vocab:12,grammar:10,read:6,listen:8,write:8}[ses.sec]||12;
+    if(o.gen==='R1') ses.total=6;
+  }
+  else if(type==='show'){ ses.total=15; ses.noHints=true; ses.noRetry=true; }
   else if(type==='studio'){ ses.total=o.gen==='D3'||o.gen==='D7'?3:10; }
   else { ses.total=Math.max(8,Math.round(S.state.settings.minutes*2.6)); }
   return ses;
 }
-function wordBuckets(ses){
+function wordBuckets(ses,only){
   // only words that at least one game of this session can ask about (e.g. no spelling of 'give in')
-  const now=Date.now(), gens=allowedGens(ses); const words=(POOL||C.words()).filter(w=>gens.some(g=>GEN[g].can(w)));
+  const now=Date.now(), gens=allowedGens(ses); const words=(only==='skill'?[]:(POOL||C.words())).concat(only==='word'?[]:(ses.extra||[])).filter(w=>gens.some(g=>canAsk(g,w)));
   const avoid=new Set(ses.recentWords.slice(-3));
   const due=[],fresh=[],review=[];
   words.forEach(w=>{ if(avoid.has(w.id)) return; const r=E.peek('w.'+w.id); const L=E.level(w.id);
@@ -1219,7 +1933,10 @@ function wordBuckets(ses){
   return {due,fresh,review,words};
 }
 function pickWord(ses){
-  const {due,fresh,review,words}=wordBuckets(ses);
+  // the test's mixed session: about 4 of 10 questions on grammar, reading, listening and writing
+  let only=''; if(ses.type==='exam'&&ses.sec==='mix'&&ses.extra.length&&POOL.length) only=Math.random()<.42?'skill':'word';
+  let {due,fresh,review,words}=wordBuckets(ses,only);
+  if(!words.length&&only) ({due,fresh,review,words}=wordBuckets(ses,''));
   const maxNew=ses.type==='show'?99:8;
   const B=[[due,60],[ses.newCount<maxNew?fresh:[],30],[review,10]].filter(b=>b[0].length);
   if(!B.length){ const left=words.filter(w=>w.id!==ses.recentWords[ses.recentWords.length-1]); return rnd(left.length?left:words); }
@@ -1233,12 +1950,14 @@ function allowedGens(ses){
   if(ses.gen) return [ses.gen];
   if(ses.type==='studio') return STUDIOS[ses.studio].gens;
   if(ses.type==='show') return ['A1','A2','B1','B2','C1','C2','D1','D2','D4','D5','D6'];
-  return Object.keys(GEN);
+  if(ses.type==='exam'){ const voc=['A1','A2','B1','B2','D1','D2','D3','D4','D5','D6','D7']; // the test has no spelling
+    return ses.sec==='vocab'?voc:ses.sec==='mix'?voc.concat(SKILL_GENS):SKILL_GENS; }
+  return Object.keys(GEN).filter(g=>!GEN[g].skill);
 }
 function pickGen(ses,w){
-  let gens=allowedGens(ses).filter(g=>GEN[g].can(w));
+  let gens=allowedGens(ses).filter(g=>canAsk(g,w));
   const rg=ses.recentGens; if(gens.length>1&&rg.length>=2&&rg[rg.length-1]===rg[rg.length-2]) gens=gens.filter(g=>g!==rg[rg.length-1]);
-  if(ses.type==='daily'){ // memory at most once, and not in the first questions
+  if(ses.type==='daily'||ses.type==='exam'){ // memory at most once, and not in the first questions
     if(ses.qi<4||rg.includes('D3')) gens=gens.filter(g=>g!=='D3');
     if(ses.qi<5||rg.includes('D7')) gens=gens.filter(g=>g!=='D7');
   }
@@ -1267,7 +1986,7 @@ function nextQuestion(ses){
   }
   if(!w||!g) return null;
   let q=null;
-  for(let t=0;t<6&&!q;t++){ q=GEN[g].make(w); if(!q){ const alts=allowedGens(ses).filter(x=>x!==g&&GEN[x].can(w)); if(!alts.length){ w=pickWord(ses); g=pickGen(ses,w); if(!g) return null; } else g=rnd(alts); } }
+  for(let t=0;t<6&&!q;t++){ q=GEN[g].make(w); if(!q){ const alts=allowedGens(ses).filter(x=>x!==g&&canAsk(x,w)); if(!alts.length){ w=pickWord(ses); g=pickGen(ses,w); if(!g) return null; } else g=rnd(alts); } }
   if(!q) return null;
   Object.assign(q,{gen:g,fam:FAMILY[g],w,retry:isRetry,studio:studioOfGen(g)});
   if(!(E.peek('w.'+w.id)||{}).att&&!isRetry) ses.newCount++;
@@ -1278,9 +1997,176 @@ function nextQuestion(ses){
 function scheduleRetry(ses,q){
   if(ses.noRetry||q.kind==='memory'||q.kind==='cloze') return;
   if(ses.retry.some(r=>r.id===q.w.id)) return;
-  const fam=allowedGens(ses).filter(g=>FAMILY[g]===q.fam&&g!==q.gen&&GEN[g].can(q.w)&&g!=='D3'&&g!=='D7');
+  const fam=allowedGens(ses).filter(g=>FAMILY[g]===q.fam&&g!==q.gen&&canAsk(g,q.w)&&g!=='D3'&&g!=='D7'&&g!=='R1');
   ses.retry.push({id:q.w.id,gen:fam.length?rnd(fam):q.gen,at:ses.qi+2+Math.floor(Math.random()*3)});
 }
+
+/* ================= TEST SKILLS: grammar, reading, listening, writing (Unit 2 test) =================
+   A skill is a pseudo-word (skill:true) so progress, retries and sessions work as for words:
+   E.record(skillId, gen, result). Skill generators ask only about skills, word generators only about words (canAsk). */
+const SKILL_ITEMS=[
+  // rule: lines of Hebrew; `backticks` mark English (shown left-to-right inside the Hebrew line)
+  {id:'g_s',en:'plays · watches · studies',he:'הווה פשוט: מוסיפים s',sec:'grammar',
+   rule:'`he / she / it` (או שם של אחד: `Mom`, `the cat`) ← מוסיפים `s`: `plays`\nאחרי `ch, sh, s, x, o` ← מוסיפים `es`: `watches, goes`\nעיצור + `y` ← `ies`: `study → studies`\nמיוחד: `have → has`, `do → does`'},
+  {id:'g_neg',en:"don't / doesn't",he:'שלילה',sec:'grammar',
+   rule:"`he / she / it` ← `doesn't`\n`I / you / we / they` ← `don't`\nאחרי `doesn't` הפועל בלי `s`: `She doesn't like.`"},
+  {id:'g_q',en:'Do / Does …? · Yes, she does.',he:'שאלות ותשובות קצרות',sec:'grammar',
+   rule:'`he / she / it` ← `Does`; `I / you / we / they` ← `Do`\nאחרי `Does` הפועל בלי `s`: `Does he play?`\nתשובה קצרה: `Yes, he does.` / `No, he doesn\u2019t.`'},
+  {id:'g_wh',en:'What · When · Where · Who · Why',he:'מילות שאלה',sec:'grammar',
+   rule:'`What` = מה · `When` = מתי · `Where` = איפה\n`Who` = מי · `Why` = למה (התשובה: `Because…`)'},
+  {id:'g_poss',en:"my · his · her · their · Dana's",he:'שייכות',sec:'grammar',opt:'poss',
+   rule:"`my, your, our, their`\n`his` = שלו · `her` = שלה · `its` = של חיה או חפץ\nשל מישהו: `Dana's bag`"},
+  {id:'g_imp',en:"Mix! · Don't touch!",he:'ציווי',sec:'grammar',opt:'imp',
+   rule:"ציווי מתחיל בפועל, בלי `s`: `Mix the eggs.`\nשלילה: `Don't` + פועל: `Don't swim here!`"},
+  {id:'sk_read',en:'Reading',he:'הבנת הנקרא',sec:'read',rule:'התשובה תמיד כתובה בקטע. חפשי את המשפט שמתאים לשאלה.'},
+  {id:'sk_listen',en:'Listening',he:'הבנת הנשמע',sec:'listen',rule:'אפשר לשמוע שוב. הקשיבי למה שהשאלה שואלת (`When, Where, What…`).'},
+  {id:'sk_write',en:'Writing',he:'תיאור תמונה',sec:'write',rule:'מי עושה + פועל בהווה פשוט + מה.\nאחד (`Mom, the cat`) ← פועל עם `s`.'},
+].map(s=>Object.assign({skill:true,heAlt:[],pos:'skill',cat:'skill',list:'_skill',lists:['_skill'],ex:[],sim:[],avoid:[],note:'',pd:null,pic:null},s));
+const ruleHTML=r=>String(r||'').split('\n').map(l=>`<div>${esc(l).replace(/`([^`]+)`/g,'<bdi dir="ltr" lang="en">$1</bdi>')}</div>`).join('');
+const SKILL_BY_ID=Object.fromEntries(SKILL_ITEMS.map(s=>[s.id,s]));
+{ const cw=C.word.bind(C); C.word=id=>cw(id)||SKILL_BY_ID[id]; }
+const canAsk=(g,w)=>!!GEN[g].skill===!!w.skill&&GEN[g].can(w);
+// optional topics the parent switched on (possessives, imperatives)
+const skillOn=s=>!s.opt||!!((S.state.settings.exam||{}).opt||{})[s.opt];
+
+/* ---------- present simple helpers ---------- */
+const s3=v=>{ const [h,...t]=v.split(' '); return [verbForms(h)[1]].concat(t).join(' '); };
+const isThird=sb=>sb[1]===3;
+const midSubj=sb=>sb[3]?sb[0]:sb[0].charAt(0).toLowerCase()+sb[0].slice(1);
+function psPick(o={}){
+  for(let t=0;t<40;t++){
+    const sb=rnd(PS_SUBJ), vb=rnd(PS_VERB);
+    if(o.third!==undefined&&isThird(sb)!==o.third) continue;
+    if(o.noI&&(sb[1]===1||sb[2]==='we')) continue;
+    if(o.noIt&&sb[2]==='it') continue;
+    if(vb[2]==='p'&&PS_ANIMAL.has(sb[0])) continue;
+    if(/\b(me|us)\b/.test(vb[1])&&(sb[1]===1||sb[2]==='we')) continue;   // not "I remind me" / "We explain the game to us"
+    if(o.maxWords&&vb[1].split(' ').length>o.maxWords) continue;
+    return {sb,v:vb[0],comp:vb[1]};
+  }
+  return null;
+}
+// wrong spellings of the -s form, and the other form
+function sTraps(v,right){
+  const out=[v,v+'s',/e$/.test(v)?null:v+'es',/y$/.test(v)?v.slice(0,-1)+'ies':null,/[^aeiou]y$/.test(v)?v+'es':null,verbForms(v)[1]].filter(Boolean);
+  return [...new Set(out)].filter(x=>x!==right);
+}
+const optsOf=(right,wrong,n=4)=>{ const ws=shuffle([...new Set(wrong)].filter(x=>x&&x.toLowerCase()!==right.toLowerCase())).slice(0,n-1);
+  const opts=shuffle([right,...ws]).map((t,i)=>({id:'o'+i,t:'en',text:t})); return {opts,answer:opts.find(o=>o.text===right).id}; };
+const sentOpts=(right,wrong,n=4)=>{ const r=optsOf(right,wrong,n); r.opts.forEach(o=>o.t='enSent'); return r; };
+const capFirst_=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+const SKILL_GEN={
+  G1:{name:'הצורה הנכונה',desc:'משלימים את הפועל: s / es / ies, don\u2019t / doesn\u2019t, Do / Does',studio:'jazz',items:['g_s','g_neg','g_q'],
+    make(w){
+      const x=psPick(); if(!x) return null; const {sb,v,comp}=x; const th=isThird(sb), [head,...tail]=v.split(' '), tl=tail.length?' '+tail.join(' '):'';
+      const right3=verbForms(head)[1];
+      let before='', after='', right='', wrong=[], full='', instr='בחרי את הצורה הנכונה';
+      if(w.id==='g_s'){ right=th?right3:head; wrong=sTraps(head,right).concat([verbForms(head)[3]]); before=sb[0]+' '; after=tl+' '+comp+'.'; full=sb[0]+' '+right+tl+' '+comp+'.'; }
+      else if(w.id==='g_neg'){ const aux=th?"doesn't":"don't";
+        if(Math.random()<.5){ right=aux; wrong=th?["don't","isn't","not"]:["doesn't","aren't","not"]; before=sb[0]+' '; after=' '+v+' '+comp+'.'; }
+        else { right=head; wrong=sTraps(head,head).concat([verbForms(head)[3]]); before=sb[0]+' '+aux+' '; after=tl+' '+comp+'.'; }
+        full=sb[0]+' '+aux+' '+v+' '+comp+'.'; }
+      else { const aux=th?'Does':'Do';
+        if(Math.random()<.5){ right=aux; wrong=th?['Do','Is','Are']:['Does','Is','Are']; before=''; after=' '+midSubj(sb)+' '+v+' '+comp+'?'; }
+        else { right=head; wrong=sTraps(head,head).concat([verbForms(head)[3]]); before=aux+' '+midSubj(sb)+' '; after=tl+' '+comp+'?'; }
+        full=aux+' '+midSubj(sb)+' '+v+' '+comp+'?'; }
+      const o=optsOf(right,wrong);
+      return {kind:'choice',instr,prompt:{t:'blank',w,b:{before,after}},...o,sentence:full,sentenceHe:w.rule};
+    }},
+  G2:{name:'איזה משפט נכון?',desc:'ארבעה משפטים, רק אחד בלי טעות. כמו הטעויות שעושים במבחן',studio:'jazz',items:['g_s','g_neg','g_q'],
+    make(w){
+      const kind=c=>/\?$/.test(c)?'g_q':/n't|not /.test(c)?'g_neg':'g_s';
+      if(Math.random()<.45){ const bank=ERR_BANK.filter(e=>kind(e[0])===w.id); if(bank.length){ const e=rnd(bank);
+        return {kind:'choice',instr:'איזה משפט נכון?',prompt:{t:'note',text:'שלושה משפטים עם טעות, ורק אחד נכון'},...sentOpts(e[0],e[1]),sentence:e[0],sentenceHe:w.rule}; } }
+      const x=psPick(); if(!x) return null; const {sb,v,comp}=x; const th=isThird(sb), [head,...tail]=v.split(' '), tl=tail.length?' '+tail.join(' '):'';
+      const f3=verbForms(head)[1], ms=midSubj(sb); let right, wrong;
+      if(w.id==='g_s'){ const r=th?f3:head; right=`${sb[0]} ${r}${tl} ${comp}.`; wrong=sTraps(head,r).map(f=>`${sb[0]} ${f}${tl} ${comp}.`).concat([`${sb[0]} ${th?'is':'are'} ${v} ${comp}.`]); }
+      else if(w.id==='g_neg'){ const a=th?"doesn't":"don't", b=th?"don't":"doesn't"; right=`${sb[0]} ${a} ${v} ${comp}.`;
+        wrong=[`${sb[0]} ${b} ${v} ${comp}.`,`${sb[0]} ${a} ${f3}${tl} ${comp}.`,`${sb[0]} not ${v} ${comp}.`,`${sb[0]} ${b} ${f3}${tl} ${comp}.`]; }
+      else { const a=th?'Does':'Do', b=th?'Do':'Does'; right=`${a} ${ms} ${v} ${comp}?`;
+        wrong=[`${b} ${ms} ${v} ${comp}?`,`${a} ${ms} ${f3}${tl} ${comp}?`,`${th?'Is':'Are'} ${ms} ${v} ${comp}?`]; }
+      return {kind:'choice',instr:'איזה משפט נכון?',prompt:{t:'note',text:'שלושה משפטים עם טעות, ורק אחד נכון'},...sentOpts(right,wrong),sentence:right,sentenceHe:w.rule};
+    }},
+  G3:{name:'הופכים משפט',desc:'משפט חיובי הופך לשאלה או לשלילה. בונים מהמילים',studio:'jazz',items:['g_neg','g_q'],
+    make(w){
+      const x=psPick({maxWords:4,noIt:true}); if(!x) return null; const {sb,v,comp}=x; const th=isThird(sb);
+      const pos=`${sb[0]} ${th?s3(v):v} ${comp}.`, cw=comp.split(' '), vw=v.split(' ');
+      let target, trap, end, instr;
+      if(w.id==='g_q'){ target=[th?'Does':'Do',midSubj(sb),...vw,...cw]; trap=[th?'Do':'Does',verbForms(vw[0])[1]]; end='?'; instr='הפכי את המשפט לשאלה (Do / Does)'; }
+      else { target=[sb[0],th?"doesn't":"don't",...vw,...cw]; trap=[th?"don't":"doesn't",verbForms(vw[0])[1]]; end='.'; instr="הפכי את המשפט לשלילה (don't / doesn't)"; }
+      trap=trap.filter(t=>!target.includes(t));
+      let tiles=shuffle(target.concat(trap)); for(let k=0;k<5&&tiles.slice(0,target.length).join(' ')===target.join(' ');k++) tiles=shuffle(tiles);
+      return {kind:'tiles',mode:'order',instr,prompt:{t:'sent',text:pos,w},target,tiles,end,sentence:target.join(' ')+end,sentenceHe:w.rule};
+    }},
+  G4:{name:'תשובה קצרה',desc:'Yes, she does. / No, they don\u2019t. לפי הסימן',studio:'jazz',items:['g_q'],
+    make(w){
+      const x=psPick({noI:true,noIt:true}); if(!x) return null; const {sb,v,comp}=x; const th=isThird(sb);
+      const yes=Math.random()<.5, q=`${th?'Does':'Do'} ${midSubj(sb)} ${v} ${comp}?`;
+      const pr=sb[2]==='you'?'I':sb[2], P=pr==='I'?'I':pr, aux=pr==='I'||!th?'do':'does', neg=aux==='do'?"don't":"doesn't";
+      const other={he:'she',she:'he',they:'he',I:'you',you:'he'}[pr];
+      const right=yes?`Yes, ${P} ${aux}.`:`No, ${P} ${neg}.`;
+      const wrongAux=aux==='do'?'does':'do', wrongNeg=neg==="don't"?"doesn't":"don't";
+      const be=pr==='I'?'am':th?'is':'are';
+      const wrong=yes?[`Yes, ${P} ${wrongAux}.`,`Yes, ${P} ${be}.`,`No, ${P} ${neg}.`,`Yes, ${other} ${other==='I'?'do':other==='they'||other==='you'?'do':'does'}.`]
+                     :[`No, ${P} ${wrongNeg}.`,`No, ${P} ${be} not.`,`Yes, ${P} ${aux}.`,`No, ${other} ${other==='I'||other==='you'?"don't":"doesn't"}.`];
+      return {kind:'choice',instr:'בחרי את התשובה הקצרה שמתאימה לסימן',prompt:{t:'qa',text:q,yes},...sentOpts(right,wrong),sentence:q+' '+right,sentenceHe:w.rule};
+    }},
+  G5:{name:'מילות שאלה',desc:'What, When, Where, Who, Why: לפי התשובה',studio:'jazz',items:['g_wh'],
+    make(w){
+      const [q,a,right]=rnd(WH_BANK); const o=optsOf(right,['What','When','Where','Who','Why']);
+      return {kind:'choice',instr:'איזו מילת שאלה מתאימה לתשובה?',prompt:{t:'wh',text:q,ans:a},...o,sentence:q.replace('___',right)+' '+a,sentenceHe:w.rule};
+    }},
+  G6:{name:"באטל don't / doesn't",desc:'מהר! מי זה: אחד או הרבה?',studio:'jazz',items:['g_neg'],timer:7000,
+    make(w){
+      const x=psPick(); if(!x) return null; const {sb,v,comp}=x; const th=isThird(sb), aux=th?"doesn't":"don't";
+      const opts=[{id:'d1',t:'en',text:"don't"},{id:'d2',t:'en',text:"doesn't"}];
+      return {kind:'choice',timer:7000,instr:'מהר! don\u2019t או doesn\u2019t?',prompt:{t:'blank',w,b:{before:sb[0]+' ',after:' '+v+' '+comp+'.'}},opts,answer:th?'d2':'d1',
+        sentence:`${sb[0]} ${aux} ${v} ${comp}.`,sentenceHe:w.rule};
+    }},
+  G7:{name:'שייכות',desc:"my, his, her, their… ו־Dana's",studio:'jazz',items:['g_poss'],
+    make(w){ const [s,right,wrong]=rnd(POSS_BANK); const [b,a]=s.split('___');
+      return {kind:'choice',instr:'בחרי את המילה הנכונה',prompt:{t:'blank',w,b:{before:b,after:a}},...optsOf(right,wrong),sentence:s.replace('___',right),sentenceHe:w.rule}; }},
+  G8:{name:'ציווי',desc:'מתכונים, שלטים וכללים',studio:'jazz',items:['g_imp'],
+    make(w){ const [s,right,wrong]=rnd(IMP_BANK); const [b,a]=s.split('___');
+      return {kind:'choice',instr:'בחרי את הצורה הנכונה',prompt:{t:'blank',w,b:{before:b,after:a}},...optsOf(right,wrong),sentence:s.replace('___',right),sentenceHe:w.rule}; }},
+  R1:{name:'הבנת הנקרא',desc:'קטע קצר ושאלות: אמריקאיות, נכון / לא נכון, מי יכול להגיד',studio:'contemporary',items:['sk_read'],
+    make(w){ const it=readNext(); if(!it) return null; const {p,qq}=it; let o;
+      if(qq.t==='tf'){ const opts=[{id:'t',t:'enSent',text:'True'},{id:'f',t:'enSent',text:'False'}]; o={opts,answer:qq.a?'t':'f'}; }
+      else o=sentOpts(qq.a,qq.o);
+      return {kind:'choice',wide:true,instr:qq.t==='tf'?'נכון או לא נכון? (True / False)':qq.t==='who'?'מי יכול להגיד את זה?':'קראי ובחרי את התשובה',
+        prompt:{t:'passage',p,q:qq.q},...o,sentence:qq.ev,sentenceHe:'כך כתוב בקטע',passage:p.id}; }},
+  L1:{name:'הבנת הנשמע',desc:'שומעים קטע קצר ועונים על שאלה',studio:'ballet',items:['sk_listen'],
+    make(w){ const it=rnd(LISTEN);
+      return {kind:'choice',wide:true,instr:'הקשיבי וענִי על השאלה',say:it.say,prompt:{t:'listenQ',q:it.q},...sentOpts(it.a,it.o),sentence:it.say,sentenceHe:'זה מה שנאמר'}; }},
+  W1:{name:'תיאור תמונה',desc:'מסתכלים על התמונה ובונים משפט בהווה פשוט',studio:'hiphop',items:['sk_write'],
+    make(w){ const sc=rnd(WRITE_SCENES); const target=sc.s.split(' '); const trap=sc.trap.filter(t=>!target.includes(t));
+      let tiles=shuffle(target.concat(trap)); for(let k=0;k<5&&tiles.slice(0,target.length).join(' ')===target.join(' ');k++) tiles=shuffle(tiles);
+      return {kind:'tiles',mode:'order',instr:'מה קורה בתמונה? בני משפט',prompt:{t:'scene',pic:sc.pic,name:sc.name},target,tiles,end:'.',sentence:sc.s+'.',sentenceHe:sc.he}; }},
+};
+// reading: the questions of one passage in a row, then the next passage (the least read one)
+let _read={p:null,i:0};
+function readNext(){
+  if(!_read.p||_read.i>=_read.p.qs.length){ const c=S.state.counters.reading||{};
+    const pool=READING.filter(p=>!_read.p||p.id!==_read.p.id);
+    const min=Math.min(...pool.map(p=>c[p.id]||0)); _read={p:rnd(pool.filter(p=>(c[p.id]||0)===min)),i:0}; }
+  const qq=_read.p.qs[_read.i++]; if(_read.i>=_read.p.qs.length) readDone(); return {p:_read.p,qq};
+}
+const readDone=()=>{ if(!_read.p) return; const c=S.state.counters; c.reading=c.reading||{}; c.reading[_read.p.id]=(c.reading[_read.p.id]||0)+1; };
+Object.entries(SKILL_GEN).forEach(([g,d])=>{ GEN[g]=Object.assign({skill:true,can:w=>!!w.skill&&d.items.includes(w.id)},d); FAMILY[g]=g[0]; });
+const SKILL_GENS=Object.keys(SKILL_GEN);
+Object.assign(FAM_HE,{G:'דקדוק',R:'קריאה',L:'שמיעה',W:'כתיבה'});
+
+/* ---------- the test's words ---------- */
+const examLists=()=>C.lists().filter(l=>l.exam===EXAM.id);
+function examWords(o={}){
+  const ids=examLists().filter(l=>!o.part||l.part===o.part).map(l=>l.id), ow=S.state.settings.words||{};
+  let ws=C.allWords().filter(w=>ow[w.id]!==false&&w.lists.some(l=>ids.includes(l)));
+  if(o.age==='old') ws=ws.filter(w=>w.lists.some(l=>l==='wp1'||l==='wp2'));
+  if(o.age==='new') ws=ws.filter(w=>!w.lists.some(l=>l==='wp1'||l==='wp2'));
+  return ws;
+}
+const examSkills=sec=>SKILL_ITEMS.filter(s=>skillOn(s)&&(!sec||sec==='mix'||s.sec===sec));
 
 /* ================= SVG ART: helpers, icons, word pictures ================= */
 // Gradient ids must be unique per drawing: several copies of a picture can be on screen at once, and Safari
@@ -2119,6 +3005,7 @@ function Home(){
     </header>
     <div class="hero-wrap"><div class="hello"><h1>${greeting()}, נויקי!</h1><p>מוכנה לחזרה של היום?</p></div></div>
     <button class="cta" id="daily"><span class="cta-t">החזרה היומית</span><span class="cta-s">${st.settings.minutes} דקות · מילים מכל הסטודיו</span>${due.due?`<span class="cta-badge">${due.due} מילים לחזרה${due.fresh?` · ${due.fresh} חדשות`:''}</span>`:due.fresh?`<span class="cta-badge">${due.fresh} מילים חדשות מחכות לך</span>`:''}<span class="cta-ic">${IC.play}</span></button>
+    ${examBanner()}
     <div class="quick">
       <button class="qbtn" id="show"><span class="qi">${TROPHY(26)}</span><b>המופע</b><small>מבחן תרגול</small></button>
       <button class="qbtn" id="locker"><span class="qi">${IC.hanger}</span><b>חדר ההלבשה</b><small>תלבושות ופרסים</small></button>
@@ -2139,6 +3026,7 @@ function Home(){
   $('#gear').onclick=()=>Settings();
   $('#daily').onclick=()=>startGame(newSession('daily'));
   $('#show').onclick=()=>ShowPick();
+  if($('#exam')) $('#exam').onclick=()=>ExamScreen();
   $('#locker').onclick=()=>Locker();
   $('#words').onclick=()=>MyWords();
   if($('#np')) $('#np').onclick=()=>Locker();
@@ -2225,6 +3113,76 @@ function Studio(style){
   $$('.game-card').forEach(b=>b.onclick=()=>startGame(newSession('studio',{studio:style,gen:b.dataset.gen})));
 }
 
+/* ================= THE TEST SCREEN (Unit 2, January) ================= */
+const examDate=()=>{ const d=((S.state.settings.exam||{}).date)||EXAM.date; const t=new Date(d+'T08:00:00'); return isNaN(t)?new Date(EXAM.date+'T08:00:00'):t; };
+const examDaysLeft=()=>{ const a=new Date(); a.setHours(0,0,0,0); const b=examDate(); b.setHours(0,0,0,0); return Math.round((b-a)/DAY); };
+const skillPct=id=>Math.round(E.mastery(E.peek('w.'+id))*100);
+const PART_HE={'1':'Part 1','2':'Part 2','3':'Part 3','4':'Part 4','5':'Part 5'};
+function examReady(){
+  const ws=examWords(), sk=examSkills();
+  const v=ws.length?ws.filter(w=>E.level(w.id)>=3).length/ws.length:0, g=sk.length?sk.reduce((a,s)=>a+skillPct(s.id),0)/sk.length/100:0;
+  return {v,g,all:Math.round((v*.5+g*.5)*100)};
+}
+function examBanner(){
+  const n=examDaysLeft(); if(n<-2) return '';
+  const r=examReady();
+  return `<button class="exam-banner glass" id="exam"><span class="eb-n"><b>${n>0?n:n===0?'היום':'✓'}</b><small>${n>1?'ימים':n===1?'יום':''}</small></span>
+    <span class="eb-t"><b>${esc(EXAM.name)}</b><small>${n>0?'למבחן':n===0?'בהצלחה במבחן!':'המבחן עבר. אפשר להמשיך לתרגל'} · מוכנות ${r.all}%</small><span class="bar gold"><i style="width:${r.all}%"></i></span></span>
+    <span class="eb-go">${IC.next}</span></button>`;
+}
+function ExamScreen(f={}){
+  const part=f.part||'', age=f.age||'';
+  Audio_.Music.want('jazz');
+  const n=examDaysLeft(), r=examReady();
+  const ws=examWords({part,age}), learned=ws.filter(w=>E.learned(w.id)).length, know=ws.filter(w=>E.level(w.id)>=3).length;
+  const card=(s,sec)=>`<button class="game-card glass skill-card" data-skill="${s.id}" data-sec="${sec}"><span class="gc-ic"><span dir="ltr">${SK_ICON[s.id]||'?'}</span></span>
+    <span class="gc-txt"><b>${esc(s.he)}</b><small lang="en" dir="ltr">${esc(s.en)}</small><span class="bar"><i style="width:${skillPct(s.id)}%"></i></span></span><span class="gc-pct">${skillPct(s.id)}%</span></button>`;
+  const gram=examSkills('grammar'), other=SKILL_ITEMS.filter(s=>s.sec!=='grammar');
+  const date=examDate().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+  const node=el(`<div class="screen sub exam" style="--c:#ffb44a;--c2:#ff6fb5">
+    <header class="topbar"><button class="iconbtn" id="back" aria-label="חזרה">${IC.back}</button><h2>המבחן</h2>${counters()}</header>
+    <div class="exam-hero glass"><div class="eh-count"><b>${n>0?n:n===0?'היום!':'✓'}</b><small>${n>1?'ימים למבחן':n===1?'יום למבחן':n===0?'':'המבחן עבר'}</small></div>
+      <div class="eh-txt"><h3>${esc(EXAM.name)}</h3><p>${esc(date)}</p><div class="eh-ready"><span>מוכנות</span><div class="bar gold"><i style="width:${r.all}%"></i></div><b>${r.all}%</b></div></div></div>
+    <button class="cta" id="mix" style="background:linear-gradient(135deg,#ff6fb5,#ffb44a)"><span class="cta-t">חזרה למבחן</span><span class="cta-s">מילים, דקדוק, קריאה, שמיעה וכתיבה. מעורבב, כמו במבחן</span><span class="cta-ic">${IC.play}</span></button>
+    <h2 class="sec">אוצר מילים</h2>
+    <div class="filters">${[['','הכול'],...Object.entries(PART_HE)].map(([k,t])=>`<button class="chip ${part===k&&!age?'on':''}" data-part="${k}">${t}</button>`).join('')}</div>
+    <div class="filters">${[['new','חדש למבחן'],['old','מה שכבר למדנו (Word Power)']].map(([k,t])=>`<button class="chip ${age===k?'on':''}" data-age="${k}">${t}</button>`).join('')}</div>
+    <div class="vocab-box glass"><div class="vb-top"><div><b>${ws.length}</b> מילים · <b>${know}</b> כמעט או יודעת · <b>${learned}</b> נלמדו</div></div>
+      <div class="bar"><i style="width:${ws.length?Math.round(know/ws.length*100):0}%"></i></div>
+      <div class="btnrow"><button class="btn primary small" id="vocab" ${ws.length?'':'disabled'}>תרגול מילים (תרגום, בלי איות)</button><button class="btn ghost small" id="wlist">רשימת המילים</button></div></div>
+    <h2 class="sec">דקדוק</h2>
+    <div class="games">${gram.map(s=>card(s,'grammar')).join('')}</div>
+    <button class="btn ghost small wide-btn" id="allGram">כל הדקדוק מעורבב</button>
+    <h2 class="sec">קריאה, שמיעה וכתיבה</h2>
+    <div class="games">${other.map(s=>card(s,s.sec)).join('')}</div>
+    <div class="exam-note glass"><h3>מה יש במבחן?</h3><ul>
+      <li>הבנת הנשמע</li><li>אוצר מילים: תרגום (בלי איות)</li>
+      <li><bdi dir="ltr">Present Simple</bdi>: חיובי <bdi dir="ltr">(s / es / ies)</bdi>, שלילה <bdi dir="ltr">(don't / doesn't)</bdi>, שאלות <bdi dir="ltr">(Do / Does)</bdi></li>
+      <li>הבנת הנקרא</li><li>מילות שאלה <bdi dir="ltr">(What, When, Where, Who, Why)</bdi></li><li>כתיבה: תיאור תמונה בהווה פשוט</li></ul></div>
+  </div>`);
+  mount(node,'exam');
+  $('#back').onclick=Home;
+  $('#mix').onclick=()=>startGame(newSession('exam',{sec:'mix'}));
+  $('#vocab').onclick=()=>startGame(newSession('exam',{sec:'vocab',part,age}));
+  $('#wlist').onclick=()=>ExamWords({part,age});
+  $('#allGram').onclick=()=>startGame(newSession('exam',{sec:'grammar'}));
+  $$('[data-part]').forEach(b=>b.onclick=()=>ExamScreen({part:b.dataset.part}));
+  $$('[data-age]').forEach(b=>b.onclick=()=>ExamScreen({age:age===b.dataset.age?'':b.dataset.age}));
+  $$('.skill-card').forEach(b=>b.onclick=()=>startGame(newSession('exam',{sec:b.dataset.sec,skill:b.dataset.skill})));
+}
+const SK_ICON={g_s:'+s',g_neg:"n't",g_q:'Do?',g_wh:'W?',g_poss:"'s",g_imp:'!',sk_read:'¶',sk_listen:'♪',sk_write:'✎'};
+// the words of the test, by book part, with their level
+function ExamWords(f={}){
+  const ws=examWords(f).sort((a,b)=>E.level(a.id)-E.level(b.id)||a.en.localeCompare(b.en));
+  const partOf=w=>{ const l=examLists().find(l=>w.lists.includes(l.id)); return l?l.part:''; };
+  const node=el(`<div class="screen sub">
+    <header class="topbar"><button class="iconbtn" id="back" aria-label="חזרה">${IC.back}</button><h2>מילים למבחן${f.part?' · Part '+f.part:''}</h2>${counters()}</header>
+    <div class="wordlist glass">${ws.map(w=>`<div class="wrow">${spk(w.en)}<span class="en" lang="en">${esc(w.en)}</span><span class="he">${esc(w.he)}</span><small class="ptag">P${partOf(w)}</small>${lvDots(w.id)}</div>`).join('')||'<p class="empty">אין מילים כאן.</p>'}</div>
+  </div>`);
+  mount(node,'examwords');
+  $('#back').onclick=()=>ExamScreen(f);
+}
+
 /* ================= GAME RUNNER ================= */
 const PRAISE=['כל הכבוד!','מדהים!','איזו רקדנית!','מושלם!','בדיוק!','את אלופה!','יפה מאוד!','ככה בדיוק!','צעד מושלם!','וואו!'];
 const THINK=['בואי נחשוב רגע…','כמעט! נסי שוב','עוד ניסיון קטן','לא נורא, נסי שוב'];
@@ -2284,6 +3242,14 @@ function promptHTML(q){
     case 'blank': { const b=p.b; return `<div class="sentence en" lang="en">${esc(b.before)}<span class="blank" id="blank">&nbsp;</span>${esc(b.after)}</div>`; }
     case 'sent': return `<div class="sentence en" lang="en">${hlWord(p.text,w.en)}</div>${spk(p.text)}`;
     case 'heSent': return `<div class="hebsent he">${esc(p.text)}</div>`;
+    // test skills (skills.js)
+    case 'note': return `<div class="subhe">${esc(p.text)}</div>`;
+    case 'qa': return `<div class="sentence en" lang="en">${esc(p.text)}</div>${spk(p.text)}<div class="cue ${p.yes?'yes':'no'}">${p.yes?'👍 כן':'👎 לא'}</div>`;
+    case 'wh': { const [a,b]=p.text.split('___'); return `<div class="sentence en" lang="en">${esc(a)}<span class="blank" id="blank">&nbsp;</span>${esc(b)}</div><div class="answerline en" lang="en">${esc(p.ans)}</div>`; }
+    case 'passage': return `<div class="passage read en" lang="en"><h4>${esc(p.p.title)} ${spk(p.p.text)}</h4><p>${esc(p.p.text)}</p></div>
+      ${G&&G.ses.noHints?'':`<button class="tool trbtn" id="trBtn">תרגום לעברית</button><div class="fb-he he" id="trHe" hidden>${esc(p.p.he)}</div>`}<div class="rq en" lang="en">${esc(p.q)}</div>`;
+    case 'listenQ': return `<button class="spk big" data-say="${esc(q.say)}" aria-label="השמעה">${IC.speaker}</button><div class="subhe">אפשר לשמוע שוב</div><div class="rq en" lang="en">${esc(p.q)}</div>`;
+    case 'scene': return `<div class="scene"><span class="sc-pic">${p.pic}</span>${p.name?`<span class="sc-name en" lang="en">${esc(p.name)}</span>`:''}</div>`;
   }
   return '';
 }
@@ -2325,6 +3291,7 @@ function renderQ(q){
   stg.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:RM?1:260,easing:'ease-out'});
   $$('.wordpill .en, .opt .en').forEach(n=>fitText(n,13));
   if(q.kind==='choice') bindChoice(q); else if(q.kind==='tiles') bindTiles(q); else if(q.kind==='cloze') bindCloze(q); else bindMemory(q);
+  const tr=$('#trBtn'); if(tr) tr.onclick=()=>{ const h=$('#trHe'); h.hidden=!h.hidden; q.hint=true; };
   fitStage();
 }
 
@@ -2455,20 +3422,22 @@ function finish(q,result,o={}){
   addPoints(p);
   drawDots();
   const exHTML=()=>{ const ex=q.sentence?[q.sentence,q.sentenceHe]:(w.ex[0]||null); return ex?`<p class="fb-ex"><span class="en" lang="en">${hlWord(ex[0],w.en)}</span>${ex[1]?`<span class="he">${esc(ex[1])}</span>`:''}</p>`:''; };
+  // a test skill: the right sentence and the rule, no word card
+  const skillHTML=()=>`<p class="fb-ex">${q.sentenceHe&&q.sentenceHe!==w.rule?`<span class="he">${esc(q.sentenceHe)}:</span>`:''}<span class="en" lang="en">${esc(q.sentence||'')}</span></p><div class="fb-rule">${ruleHTML(w.rule)}</div>`;
   if(result==='first'){
     Audio_.sfx('correct'); if(G.dancer) G.dancer.react('correct'); burstAt(o.btn,12); praisePop(rec.up?'מילה חדשה נלמדה!':praise());
-    const say=q.gen==='A2'||q.gen==='B2'||q.gen==='D1'||q.gen==='C1'||q.gen==='C2'||q.gen==='D5'?(q.sentence&&(q.gen==='D1'||q.gen==='D5')?q.sentence:w.en):null;
-    const delay=say&&q.sentence&&(q.gen==='D1'||q.gen==='D5')?1600:950;
+    const say=w.skill?(['G1','G3','G4','G6','G7','G8','W1'].includes(q.gen)?q.sentence:null):q.gen==='A2'||q.gen==='B2'||q.gen==='D1'||q.gen==='C1'||q.gen==='C2'||q.gen==='D5'?(q.sentence&&(q.gen==='D1'||q.gen==='D5')?q.sentence:w.en):null;
+    const delay=say&&q.sentence&&(q.gen==='D1'||q.gen==='D5'||w.skill)?1600:950;
     if(say) sayEn(say);
     setTimeout(()=>{ if(G&&G.q===q) nextQ(); },delay);
   } else {
     if(result==='assisted'){ Audio_.sfx('correct'); if(G.dancer) G.dancer.react('correct'); }
     const title=result==='assisted'?'הצלחת! בואי נזכור:':(ses.noRetry?'התשובה הנכונה:':'זו התשובה. היא תחזור עוד מעט:');
     $('#fb').innerHTML=`<div class="feedback ${result==='assisted'?'good':'learn'}"><h4>${title}</h4>
-      <div class="fb-word">${spk(w.en)}<span class="en" lang="en">${esc(w.en)}</span><span class="he">${esc(w.he)}</span></div>${exHTML()}</div>
+      ${w.skill?skillHTML():`<div class="fb-word">${spk(w.en)}<span class="en" lang="en">${esc(w.en)}</span><span class="he">${esc(w.he)}</span></div>${exHTML()}`}</div>
       <div class="nextrow"><button class="btn primary" id="nextBtn">הבא ${IC.next}</button></div>`;
     $('#nextBtn').onclick=nextQ;
-    setTimeout(()=>{ if(G&&G.q===q) sayEn(w.en); },400);
+    setTimeout(()=>{ if(G&&G.q===q) sayEn(w.skill?(q.sentence||''):w.en); },400);
     fitStage();
   }
 }
@@ -2483,15 +3452,16 @@ function End(ses){
   const pct=n?firsts/n:0; let stars=pct>=.9?3:pct>=.7?2:1; let bonus=0, trophy=0;
   if(ses.type==='daily'){ bonus=30; trophy=1; st.counters.daily++; }
   if(ses.type==='show'){ const rec=st.shows[ses.list]||(st.shows[ses.list]={best:0,runs:0}); rec.runs++; rec.best=Math.max(rec.best,stars); rec.last=Date.now(); if(stars===3) trophy=1; }
+  if(ses.type==='exam') st.counters.exam=(st.counters.exam||0)+1;
   if(ses.type==='studio'){ st.counters.studio[ses.studio]=(st.counters.studio[ses.studio]||0)+1; }
   st.stars+=bonus; st.trophies+=trophy; ses.points+=bonus;
   st.counters.bestCombo=Math.max(st.counters.bestCombo||0,ses.bestCombo);
-  st.sessions.push({t:ses.start,end:Date.now(),type:ses.type,studio:ses.studio||'',list:ses.list||'',q:n,first:firsts,pts:ses.points});
+  st.sessions.push({t:ses.start,end:Date.now(),type:ses.type,studio:ses.studio||'',list:ses.list||'',sec:ses.sec||undefined,q:n,first:firsts,pts:ses.points});
   if(st.sessions.length>400) st.sessions.splice(0,st.sessions.length-400);
   const fresh=freshUnlocks(); markUnlocksSeen(); S.save(true);
   const style=ses.type==='studio'?ses.studio:(st.lastStudio||'ballet');
-  const title=ses.type==='show'?(stars===3?'מופע מושלם!':stars===2?'מופע מצוין!':'כל הכבוד על המופע!'):ses.type==='daily'?'החזרה הסתיימה!':'אימון מעולה!';
-  const words=[...ses.practiced].map(id=>C.word(id)).filter(Boolean);
+  const title=ses.type==='show'?(stars===3?'מופע מושלם!':stars===2?'מופע מצוין!':'כל הכבוד על המופע!'):ses.type==='daily'?'החזרה הסתיימה!':ses.type==='exam'?'עוד צעד לקראת המבחן!':'אימון מעולה!';
+  const all=[...ses.practiced].map(id=>C.word(id)).filter(Boolean), words=all.filter(w=>!w.skill), skills=all.filter(w=>w.skill);
   const prizes=fresh.slice(0,4).map(k=>{ const a=keyArt(k);
     return `<div class="prize"><div class="pa">${a.art}</div><div><small>פרס חדש נפתח!</small><b>${esc(a.name)}</b></div></div>`; }).join('')
     +(fresh.length>4?`<p class="more-prizes">ועוד ${fresh.length-4} פרסים חדשים מחכים בחדר ההלבשה</p>`:'');
@@ -2500,10 +3470,11 @@ function End(ses){
     <h1>${title}</h1>
     ${ses.type==='show'?`<div class="bigstars">${[1,2,3].map(i=>STAR(i<=stars?'#FFD45C':'#4a3f78',52)).join('')}</div>`:''}
     <p class="sub">${firsts} מתוך ${n} נכונות כבר בניסיון הראשון${ses.bestCombo>=3?` · רצף הכי ארוך: ${ses.bestCombo}`:''}</p>
-    <div class="end-stats"><div class="stat glass"><b>+${ses.points}</b><small>נקודות${bonus?' (כולל בונוס חזרה)':''}</small></div><div class="stat glass"><b>${trophy?'+1':st.trophies}</b><small>${trophy?'גביע חדש!':'גביעים'}</small></div><div class="stat glass"><b>${words.length}</b><small>מילים תרגלת</small></div></div>
+    <div class="end-stats"><div class="stat glass"><b>+${ses.points}</b><small>נקודות${bonus?' (כולל בונוס חזרה)':''}</small></div><div class="stat glass"><b>${trophy?'+1':st.trophies}</b><small>${trophy?'גביע חדש!':'גביעים'}</small></div><div class="stat glass"><b>${words.length||skills.length}</b><small>${words.length?'מילים תרגלת':'נושאים תרגלת'}</small></div></div>
     ${prizes}
+    ${skills.length?`<div class="practiced glass"><h3>הנושאים שתרגלת</h3>${skills.map(w=>`<div class="wrow"><span class="he">${esc(w.he)}</span><span class="en" lang="en">${esc(w.en)}</span><span class="pct">${skillPct(w.id)}%</span></div>`).join('')}</div>`:''}
     ${words.length?`<div class="practiced glass"><h3>המילים של היום</h3>${words.map(w=>`<div class="wrow">${spk(w.en)}<span class="en" lang="en">${esc(w.en)}</span><span class="he">${esc(w.he)}</span>${lvDots(w.id)}</div>`).join('')}</div>`:''}
-    <div class="end-btns">${ses.type!=='daily'?`<button class="btn ghost" id="again">${IC.refresh} עוד פעם</button>`:''}<button class="btn primary" id="home">לדף הבית</button>${fresh.length?`<button class="btn gold" id="lock">${IC.hanger} לחדר ההלבשה</button>`:''}</div>
+    <div class="end-btns">${ses.type!=='daily'?`<button class="btn ghost" id="again">${IC.refresh} עוד פעם</button>`:''}${ses.type==='exam'?`<button class="btn primary" id="toExam">למסך המבחן</button>`:''}<button class="btn ${ses.type==='exam'?'ghost':'primary'}" id="home">לדף הבית</button>${fresh.length?`<button class="btn gold" id="lock">${IC.hanger} לחדר ההלבשה</button>`:''}</div>
   </div>`);
   const hero=stageHero(style,{loop:false}); $('.hero-wrap',node).appendChild(hero);
   mount(node,'end');
@@ -2511,7 +3482,8 @@ function End(ses){
   Audio_.sfx('applause'); confetti(fresh.length?110:70);
   if(fresh.length) setTimeout(()=>Audio_.sfx('unlock'),900);
   $('#home').onclick=Home;
-  if($('#again')) $('#again').onclick=()=>startGame(newSession(ses.type,{studio:ses.studio,gen:ses.gen,list:ses.list}));
+  if($('#again')) $('#again').onclick=()=>startGame(newSession(ses.type,{studio:ses.studio,gen:ses.gen,list:ses.list,sec:ses.sec,part:ses.part,age:ses.age,skill:ses.skill}));
+  if($('#toExam')) $('#toExam').onclick=()=>ExamScreen();
   if($('#lock')) $('#lock').onclick=Locker;
 }
 
@@ -2585,6 +3557,14 @@ function MyWords(f={}){
 function download(name,text){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); }
 function pickFile(){ return new Promise(res=>{ const i=document.createElement('input'); i.type='file'; i.accept='.json,application/json,text/plain'; i.onchange=()=>{ const f=i.files[0]; if(!f) return res(null); const r=new FileReader(); r.onload=()=>res(r.result); r.readAsText(f); }; i.click(); }); }
 const POS_HE={noun:'שם עצם',verb:'פועל',adjective:'תואר',adverb:'תואר הפועל',phrasal:'פועל + מילית',phrase:'ביטוי',preposition:'מילת יחס',pronoun:'כינוי',other:'אחר'};
+// daily focus: all lists, only the new Unit 2 lists, or only the lists learned before (Word Power 1-2)
+const OLD_LISTS=['wp1','wp2'];
+function dailyFocus(){ const en=S.state.settings.lists||{}, ls=C.lists(); const on=l=>en[l.id]!==false;
+  if(ls.every(on)) return 'all';
+  if(ls.every(l=>on(l)===(l.exam===EXAM.id&&!OLD_LISTS.includes(l.id)))) return 'new';
+  if(ls.every(l=>on(l)===OLD_LISTS.includes(l.id))) return 'old';
+  return 'custom'; }
+function setDailyFocus(v){ const en={}; C.lists().forEach(l=>{ const keep=v==='all'||(v==='old'?OLD_LISTS.includes(l.id):l.exam===EXAM.id&&!OLD_LISTS.includes(l.id)); if(!keep) en[l.id]=false; }); S.state.settings.lists=en; }
 function Parent(sec){
   const st=S.state, ws=C.words(), all=C.allWords();
   const learned=ws.filter(w=>E.learned(w.id)).length, seen=ws.filter(w=>E.level(w.id)>0).length;
@@ -2622,8 +3602,16 @@ function Parent(sec){
       <label class="row tog"><span>מוזיקת ריקוד</span><input type="checkbox" id="pMusic" ${st.prefs.music?'checked':''}><i></i></label>
       <label class="row tog"><span>צלילים</span><input type="checkbox" id="pSfx" ${st.prefs.sfx?'checked':''}><i></i></label>
     </div>
+    <div class="psec glass" id="secExam"><h3>${TROPHY(18)} המבחן (Unit 2)</h3>
+      <div class="prow"><label for="pExDate">תאריך המבחן</label><input type="date" id="pExDate" class="field" style="width:170px" value="${esc((st.settings.exam||{}).date||EXAM.date)}"></div>
+      <p style="margin:4px 0 8px">ו1: 11.1 · ו2 ו־ו3: 12.1. נויקי רואה ספירה לאחור בדף הבית.</p>
+      <div class="prow"><label for="pFocus">מה מתרגלים בחזרה היומית</label><select id="pFocus" class="field" style="width:56%">${[['all','כל הרשימות'],['new','רק המילים החדשות של Unit 2'],['old','רק Word Power 1-2 (מה שלמדנו עד עכשיו)'],['custom','בחירה ידנית (למטה)']].map(([k,t])=>`<option value="${k}" ${dailyFocus()===k?'selected':''}>${t}</option>`).join('')}</select></div>
+      <label class="row tog"><span>נושא נוסף: שייכות (my / his / 's)</span><input type="checkbox" id="pOptPoss" ${((st.settings.exam||{}).opt||{}).poss?'checked':''}><i></i></label>
+      <label class="row tog"><span>נושא נוסף: ציווי (Mix! Don't touch!)</span><input type="checkbox" id="pOptImp" ${((st.settings.exam||{}).opt||{}).imp?'checked':''}><i></i></label>
+      <h3 style="margin-top:14px;font-size:15px">מוכנות לפי נושא</h3><div class="hbars">${SKILL_ITEMS.filter(skillOn).map(s=>`<div class="hb"><span>${esc(s.he)}</span><div class="bar"><i style="width:${skillPct(s.id)}%"></i></div><b>${skillPct(s.id)}%</b></div>`).join('')}</div>
+    </div>
     <div class="psec glass" id="secLists"><h3>${IC.book} רשימות מילים</h3>
-      ${lists.map(l=>`<div class="listrow"><div class="lt"><b>${esc(l.name)}</b><small>${l.count} מילים · ${esc(l.src||'')}</small></div>
+      ${lists.map(l=>`<div class="listrow"><div class="lt"><b>${esc(l.name)}</b><small>${l.count} מילים · ${esc(l.src||'')}${l.exam?' · למבחן':''}</small></div>
         <label class="tog" aria-label="פעילה"><input type="checkbox" data-en="${l.id}" ${l.enabled?'checked':''}><i></i></label>
         ${(!l.builtin||l.demo)?`<button class="iconbtn" data-del="${l.id}" aria-label="מחיקה" style="width:38px;height:38px">${IC.close}</button>`:''}</div>`).join('')}
       <div class="btnrow"><button class="btn ghost small" id="pExportLists">ייצוא כל הרשימות (JSON)</button>${Object.keys(st.removed.lists).length?`<button class="btn ghost small" id="pRestore">שחזור רשימות שנמחקו</button>`:''}</div>
@@ -2644,12 +3632,17 @@ function Parent(sec){
       <p>${S.persistent?'ההתקדמות נשמרת בדפדפן הזה.':'⚠️ הדפדפן הזה לא שומר נתונים (מצב פרטי או דפדפן פנימי של אפליקציה). כדאי לפתוח בספארי.'}</p>
       <div class="btnrow"><button class="btn ghost small" id="bExp">ייצוא גיבוי</button><button class="btn ghost small" id="bImp">ייבוא גיבוי</button><button class="btn danger small" id="bReset">איפוס התקדמות</button></div>
     </div>
-    <p class="ver">${APP_NAME} · גרסה 2026-12-21 09:45</p>
+    <p class="ver">${APP_NAME} · גרסה 2026-12-26 13:57</p>
   </div>`);
   mount(node,'parent');
   if(sec) setTimeout(()=>{ const n=$('#'+sec); if(n) n.scrollIntoView({block:'start'}); },50);
   $('#back').onclick=Home;
   $('#pMin').onchange=e=>{ st.settings.minutes=+e.target.value; S.save(); };
+  const ex=st.settings.exam||(st.settings.exam={date:'',opt:{}}); ex.opt=ex.opt||{};
+  $('#pExDate').onchange=e=>{ ex.date=e.target.value; S.save(); };
+  $('#pOptPoss').onchange=e=>{ ex.opt.poss=e.target.checked; S.save(); };
+  $('#pOptImp').onchange=e=>{ ex.opt.imp=e.target.checked; S.save(); };
+  $('#pFocus').onchange=e=>{ const v=e.target.value; if(v==='custom') return; setDailyFocus(v); C.invalidate(); S.save(true); Parent('secExam'); };
   $('#pRate').oninput=e=>{ st.prefs.rate=+e.target.value; $('#rateV').textContent=st.prefs.rate.toFixed(2); S.save(); };
   $('#pRate').onchange=()=>sayEn('practice');
   $('#pVoice').onchange=e=>{ st.prefs.enVoice=e.target.value; S.save(); sayEn('Hello Noyki! Let’s dance.'); };
